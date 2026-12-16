@@ -56,7 +56,7 @@ import imgDermaReport from "@/assets/project-dermadetect-report.png";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Photos — Wilfred Ayine Asumboya" },
+      { title: "Gallery — Wilfred Ayine Asumboya" },
       {
         name: "description",
         content:
@@ -480,7 +480,7 @@ function Gallery() {
     <>
       <Nav />
       <main className="page">
-        <h1>Photos</h1>
+        <h1>Gallery</h1>
         <p className="lede">Research, coursework, travel and life outside the lab.</p>
         <div className="photos">
           {items.map((item) => (

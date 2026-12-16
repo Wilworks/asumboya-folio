@@ -134,8 +134,8 @@ function About() {
         <h2>Outside work</h2>
         <p>
           I play the piano and organ at church and university events, and I captain my
-          department&apos;s football team. There are more photos on the{" "}
-          <Link to="/gallery">photos page</Link>.
+          department&apos;s football team. There are more photos in the{" "}
+          <Link to="/gallery">gallery</Link>.
         </p>
 
         <h2 id="contact">Contact</h2>

@@ -4,6 +4,7 @@ const links = [
   { to: "/about", label: "About" },
   { to: "/research", label: "Research" },
   { to: "/projects", label: "Projects" },
+  { to: "/gallery", label: "Gallery" },
   { to: "/cv", label: "CV" },
 ] as const;
 
