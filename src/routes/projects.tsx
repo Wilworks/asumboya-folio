@@ -1,249 +1,143 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
-import { Reveal, LoadBar } from "@/components/site/Reveal";
+import { courseProjects } from "@/content/coursework";
 
-// Real Screenshots & Diagnostic UI Artifacts
-import imgBems from "@/assets/project-bems-lite.png";
 import imgDermaUi from "@/assets/project-dermadetect-ui.png";
 import imgDermaReport from "@/assets/project-dermadetect-report.png";
 import imgMammoUi from "@/assets/project-deepmammo-ui.png";
 import imgMammoReport from "@/assets/project-deepmammo-report.png";
-
-// Real Field Test & Engineering CAD Models
 import imgFieldTest from "@/assets/field-test-dr-cletus.jpg";
-import imgElectrode from "@/assets/coursework-electrode-cad.jpg";
-import imgNeovita from "@/assets/neovita-ghana-incubator.jpg";
-import imgOrthosis from "@/assets/mechanical-systems-cad-model.jpg";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — Wilfred Asumboya" },
-      { name: "description", content: "Systems built end-to-end — clinical AI, hardware engineering, web apps, ML models, and tools." },
-      { property: "og:title", content: "Projects — Wilfred Asumboya" },
-      { property: "og:description", content: "Systems built end-to-end — from architecture to deployment." },
+      { title: "Projects — Wilfred Ayine Asumboya" },
+      {
+        name: "description",
+        content:
+          "Software I have built (clinical AI inference services, an equipment management app) and engineering design coursework.",
+      },
     ],
     links: [{ rel: "canonical", href: "/projects" }],
   }),
   component: Projects,
 });
 
-type Tag = "Clinical AI" | "Engineering Design" | "Web Apps" | "ML Models" | "Tools";
-
-interface Project {
+interface Software {
   title: string;
-  tag: Tag;
   desc: string;
-  tech: string[];
-  img?: string;
-  reportImg?: string;
-  featured?: boolean;
-  link?: string;
+  tech: string;
+  link?: { href: string; label: string };
+  shots?: { src: string; alt: string }[];
+  photo?: { src: string; alt: string };
 }
 
-// ── Flagship Engineered Systems & Clinical AI (Backed by Real Artifacts & Screenshots) ──
-const flagshipProjects: Project[] = [
+const software: Software[] = [
   {
-    title: "BEMS-Lite: Biomedical Equipment Management System", tag: "Web Apps", featured: true,
-    desc: "Offline-first desktop application for hospital biomedical engineering departments. Features full-lifecycle equipment management, PM scheduling, and fault ticketing with background Turso cloud sync. Includes role-based access, Chart.js management dashboards, and automated PDF/Excel reporting. Packaged as a standalone Windows executable.",
-    tech: ["Flask", "SQLite", "Turso libSQL", "Vanilla CSS", "Chart.js"],
-    img: imgBems,
-  },
-  {
-    title: "DermaVision / DermaDetect Clinical Diagnostics", tag: "Clinical AI", featured: true,
+    title: "DermaDetect",
     desc: "Production Django + DRF inference API wrapping a DINOv2-Base vision model fine-tuned on 31 skin disease classes, exported to ONNX for lightweight CPU deployment. Integrates Groq Llama 3.3 70B for structured dermatology reports and ReportLab-generated PDF clinical referrals. Deployed on Hugging Face Spaces via Docker.",
-    tech: ["Django", "DRF", "DINOv2", "ONNX Runtime", "GradCAM", "Groq LLM", "Docker"],
-    img: imgDermaUi,
-    reportImg: imgDermaReport,
-    link: "https://huggingface.co/spaces/WilfredAyine/DermaDetect",
+    tech: "Django, DRF, DINOv2, ONNX Runtime, Grad-CAM, Groq LLM, Docker",
+    link: { href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect", label: "Live demo on Hugging Face" },
+    shots: [
+      { src: imgDermaUi, alt: "DermaDetect web interface" },
+      { src: imgDermaReport, alt: "DermaDetect PDF clinical referral" },
+    ],
   },
   {
-    title: "DeepMammo Multi-Task Inference API & PDF Engine", tag: "Clinical AI", featured: true,
-    desc: "Full-stack clinical AI inference system wrapping the DeepMammo mammography model as a production REST API. Returns abnormality type, pathology prediction, segmentation mask, GradCAM saliency, structured clinical report, and automated PDF — from a single POST request. ONNX export cut Docker image size by ~800MB.",
-    tech: ["PyTorch", "ONNX", "Django", "DRF", "Groq LLM", "ReportLab", "Docker", "HF Spaces"],
-    img: imgMammoUi,
-    reportImg: imgMammoReport,
-    link: "https://huggingface.co/spaces/WilfredAyine/deepmammo",
+    title: "DeepMammo inference API and PDF reports",
+    desc: "Full-stack clinical AI inference system wrapping the DeepMammo mammography model as a production REST API. Returns abnormality type, pathology prediction, segmentation mask, Grad-CAM saliency, structured clinical report, and automated PDF from a single POST request. ONNX export cut the Docker image size by about 800 MB.",
+    tech: "PyTorch, ONNX, Django, DRF, Groq LLM, ReportLab, Docker",
+    link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "Live demo on Hugging Face" },
+    shots: [
+      { src: imgMammoUi, alt: "DeepMammo web interface" },
+      { src: imgMammoReport, alt: "DeepMammo PDF report" },
+    ],
   },
   {
-    title: "Edge Computer Vision 3D Depth Gate & Livestock Counter", tag: "Engineering Design", featured: true,
-    desc: "Field-tested real-time edge computer vision pipeline for agricultural throughput monitoring with Dr. Cletus Fiifi Adams. Features frontal depth estimation, 3D gate boundary filtering (Z=3.0m cut-off), automated human suppression (0.88 threshold), and multi-target trajectory tracking running at ~10 FPS under ambient dust and variable lighting conditions.",
-    tech: ["OpenCV", "PyTorch", "Depth Estimation", "Edge AI", "Python", "Embedded Systems"],
-    img: imgFieldTest,
+    title: "BEMS-Lite: biomedical equipment management system",
+    desc: "Offline-first desktop application for hospital biomedical engineering departments. Full-lifecycle equipment management, PM scheduling, and fault ticketing with background Turso cloud sync. Includes role-based access, Chart.js management dashboards, and automated PDF/Excel reporting. Packaged as a standalone Windows executable.",
+    tech: "Flask, SQLite, Turso libSQL, Chart.js",
   },
   {
-    title: "NeoVita Ghana — Neonatal Monitor Mechanical Enclosure", tag: "Engineering Design",
-    desc: "BMEN 322 design project. Modular, IP54-rated neonatal vital signs monitor enclosure crafted for low-resource district hospitals. Features optical-grade polycarbonate viewing panel, flame-retardant ABS housing, FEA drop-test validation, and passive convection cooling.",
-    tech: ["CAD / SolidWorks", "FEA Stress Analysis", "Ashby Material Selection", "Pugh Matrix"],
-    img: imgNeovita,
-    link: "/coursework",
-  },
-  {
-    title: "Cable-Actuated Wrist-Finger Extension Orthosis", tag: "Engineering Design",
-    desc: "BMEN 308 rehabilitation biomechanics project. Wrist-mounted active extension orthosis for PIP joint contracture and post-stroke hand physical therapy, using Bowden cable transmission and micro-ratchet tension adjustment.",
-    tech: ["Biomechanics", "Bowden Actuation", "3D Printing PETG", "Physical Therapy"],
-    img: imgOrthosis,
-    link: "/coursework",
-  },
-  {
-    title: "Sweat-Tolerant Skin Bioelectrode System", tag: "Engineering Design",
-    desc: "BMEN 306 design project. Engineered a multi-layer bioelectrode combining a directional Janus wicking membrane, breathable perforated acrylic adhesive, and Ag/AgCl hydrogel to maintain low contact impedance under tropical heat and humidity.",
-    tech: ["Biomaterials", "Janus Membrane", "Signal Acquisition", "SolidWorks"],
-    img: imgElectrode,
-    link: "/coursework",
+    title: "Edge computer vision depth gate and livestock counter",
+    desc: "Field-tested real-time edge computer vision pipeline for agricultural throughput monitoring with Dr. Cletus Fiifi Adams. Frontal depth estimation, 3D gate boundary filtering (Z = 3.0 m cut-off), automated human suppression (0.88 threshold), and multi-target trajectory tracking at about 10 FPS under dust and variable lighting. Details on the research page.",
+    tech: "OpenCV, PyTorch, depth estimation, Python",
+    photo: { src: imgFieldTest, alt: "Live output of the gate counter during the field test" },
   },
 ];
 
-const projects = flagshipProjects;
-
-const filters = ["All", "Clinical AI", "Engineering Design", "Web Apps"] as const;
-
-function ProjectCard({ p }: { p: Project }) {
-  const [activeTab, setActiveTab] = useState<"ui" | "report">("ui");
-  const currentImg = activeTab === "report" && p.reportImg ? p.reportImg : p.img;
-
-  return (
-    <article className={`proj-card${p.featured ? " proj-featured" : ""}`}>
-      <div className="proj-media" style={{ position: "relative" }}>
-        {p.reportImg && (
-          <div className="card-view-switcher">
-            <button
-              type="button"
-              className={`card-view-btn${activeTab === "ui" ? " active" : ""}`}
-              onClick={() => setActiveTab("ui")}
-            >
-              💻 App UI
-            </button>
-            <button
-              type="button"
-              className={`card-view-btn${activeTab === "report" ? " active" : ""}`}
-              onClick={() => setActiveTab("report")}
-            >
-              📄 Clinical PDF Report
-            </button>
-          </div>
-        )}
-        {p.link ? (
-          p.link.startsWith("/") ? (
-            <Link to={p.link} style={{ display: "block", height: "100%" }}>
-              <img src={currentImg} alt={`${p.title} view`} loading="lazy" />
-            </Link>
-          ) : (
-            <a href={p.link} target="_blank" rel="noopener noreferrer" style={{ display: "block", height: "100%" }}>
-              <img src={currentImg} alt={`${p.title} view`} loading="lazy" />
-            </a>
-          )
-        ) : (
-          <img src={currentImg} alt={`${p.title} view`} loading="lazy" />
-        )}
-        {!p.featured && (
-          <div className="proj-overlay">
-            <span className="proj-overlay-tag">{p.tag}</span>
-          </div>
-        )}
-      </div>
-      <div className="proj-body">
-        {p.featured && (
-          <span className="proj-featured-badge">★ Featured</span>
-        )}
-        {!p.featured && <span className="tag">{p.tag}</span>}
-        <h3>
-          {p.link ? (
-            p.link.startsWith("/") ? (
-              <Link to={p.link}>{p.title}</Link>
-            ) : (
-              <a href={p.link} target="_blank" rel="noopener noreferrer">
-                {p.title}
-              </a>
-            )
-          ) : (
-            p.title
-          )}
-        </h3>
-        <p>{p.desc}</p>
-        <div className="tech-row">
-          {p.tech.map((t) => <span key={t} className="tech-pill">{t}</span>)}
-        </div>
-        <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 16, flexWrap: "wrap" }}>
-          {p.link && (
-            p.link.startsWith("/") ? (
-              <Link to={p.link} className="proj-link">
-                View Coursework Details →
-              </Link>
-            ) : (
-              <a
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="proj-link"
-              >
-                {p.link.includes("huggingface.co") ? "Interactive Demo on Hugging Face ↗" : "View Live Project ↗"}
-              </a>
-            )
-          )}
-          {p.reportImg && (
-            <button
-              type="button"
-              className="read-more"
-              style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
-              onClick={() => setActiveTab(activeTab === "ui" ? "report" : "ui")}
-            >
-              {activeTab === "ui" ? "📄 Toggle Clinical PDF Report" : "💻 Switch to App UI"}
-            </button>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
 function Projects() {
-  const [active, setActive] = useState<typeof filters[number]>("All");
-  const shown = active === "All" ? projects : projects.filter((p) => p.tag === active);
-
   return (
     <>
-      <LoadBar />
       <Nav />
-      <header className="page-header">
-        <div className="container-x">
-          <h1>Projects</h1>
-          <p className="sub">Systems built end-to-end — from architecture to deployment.</p>
-        </div>
-      </header>
+      <main className="page">
+        <h1>Projects</h1>
+        <p className="lede">Software I have built, and engineering design work from my courses.</p>
 
-      <div className="filter-bar" role="group" aria-label="Filter projects by category">
-        {filters.map((f) => (
-          <button
-            key={f}
-            type="button"
-            className={`filter-pill${active === f ? " active" : ""}`}
-            aria-pressed={active === f}
-            onClick={() => setActive(f)}
-          >
-            {f}
-          </button>
+        <h2>Software</h2>
+        {software.map((p) => (
+          <article key={p.title} className="entry">
+            <h3>{p.title}</h3>
+            <p>{p.desc}</p>
+            <div className="meta">{p.tech}</div>
+            {p.link && (
+              <p>
+                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.link.label}
+                </a>
+              </p>
+            )}
+            {p.photo && (
+              <figure>
+                <img src={p.photo.src} alt={p.photo.alt} loading="lazy" />
+                <figcaption>Live output from the field test: depth gate, tracking and counts.</figcaption>
+              </figure>
+            )}
+            {p.shots && (
+              <figure className="figure-pair">
+                {p.shots.map((s) => (
+                  <img key={s.alt} src={s.src} alt={s.alt} loading="lazy" />
+                ))}
+              </figure>
+            )}
+          </article>
         ))}
-      </div>
 
-      <section className="section" style={{ paddingTop: 60 }}>
-        <div className="container-x">
-          <div className="projects-grid" key={active}>
-            {shown.map((p, i) => (
-              <Reveal
-                key={p.title}
-                delay={i * 60}
-                style={{ gridColumn: p.featured ? "1 / -1" : undefined }}
-              >
-                <ProjectCard p={p} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
+        <h2 id="design">Engineering design (coursework)</h2>
+        {courseProjects.map((c) => (
+          <article key={c.id} id={c.id} className="entry">
+            <h3>{c.title}</h3>
+            <div className="meta">
+              {c.course} · {c.team}
+            </div>
+            <p>
+              <strong>Problem.</strong> {c.problem}
+            </p>
+            <p>
+              <strong>Solution.</strong> {c.solution}
+            </p>
+            {c.img && (
+              <figure className="photo">
+                <img src={c.img} alt={c.imgAlt || c.title} loading="lazy" />
+              </figure>
+            )}
+            <details>
+              <summary>Specifications and design process</summary>
+              <ul>
+                {c.specs.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <ul>
+                {c.highlights.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </details>
+          </article>
+        ))}
+      </main>
       <Footer />
     </>
   );

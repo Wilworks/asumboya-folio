@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
-import { Reveal, LoadBar } from "@/components/site/Reveal";
 
 // Real Photo Imports
 import imgWilfredLab from "@/assets/wilfred-lab.jpg";
@@ -32,8 +30,6 @@ import imgPreworksDashboard from "@/assets/preworks-dashboard-ui.jpg";
 import imgPreworksCourses from "@/assets/preworks-courses-ui.jpg";
 
 // Real Hardware, Research & Fieldwork Photos
-import imgNeovitaIncubator from "@/assets/neovita-ghana-incubator.jpg";
-import imgMechanicalCadModel from "@/assets/mechanical-systems-cad-model.jpg";
 import imgWilfredDefendingMech from "@/assets/wilfred-defending-mechanical.jpg";
 import imgFourierArduino from "@/assets/fourier-arduino-setup.jpg";
 import imgFourierTeam from "@/assets/fourier-team-members.jpg";
@@ -60,14 +56,17 @@ import imgDermaReport from "@/assets/project-dermadetect-report.png";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery — Wilfred Asumboya" },
+      { title: "Photos — Wilfred Ayine Asumboya" },
       {
         name: "description",
         content:
           "Visual archive: Optica Amplify Immersion (Rochester NY), hardware CAD defenses, NeoVita incubator design, AI panels, Operation Smile missions, sports, and field research.",
       },
       { property: "og:title", content: "Gallery — Wilfred Asumboya" },
-      { property: "og:description", content: "Visual diary of research, fieldwork, and community leadership." },
+      {
+        property: "og:description",
+        content: "Visual diary of research, fieldwork, and community leadership.",
+      },
     ],
     links: [{ rel: "canonical", href: "/gallery" }],
   }),
@@ -101,25 +100,12 @@ interface GalleryItem {
 const items: GalleryItem[] = [
   // ── Hardware & Design ──
   {
-    id: "neovita-incubator",
-    caption: "NeoVita Ghana — Neonatal Incubator Design",
-    category: "Hardware & Design",
-    src: imgNeovitaIncubator,
-    tagline: "BMEN 322 · 3D mechanical enclosure design for neonatal care in low-resource hospitals",
-  },
-  {
-    id: "mechanical-cad-model",
-    caption: "Cable-Actuated PIP Extension Orthosis CAD Exploded View",
-    category: "Hardware & Design",
-    src: imgMechanicalCadModel,
-    tagline: "BMEN 308 · Detailed exploded assembly model with numbered component materials table",
-  },
-  {
     id: "wilfred-defending-mech",
     caption: "FEA Stress Analysis & Cable Redesign Defense",
     category: "Hardware & Design",
     src: imgWilfredDefendingMech,
-    tagline: "Wilfred presenting SolidWorks FEA displacement & stress analysis results to faculty jury",
+    tagline:
+      "Wilfred presenting SolidWorks FEA displacement & stress analysis results to faculty jury",
   },
   {
     id: "electrode-cad",
@@ -147,7 +133,8 @@ const items: GalleryItem[] = [
     caption: "Biomedical Operating Suite Inspection",
     category: "Hardware & Design",
     src: imgOrSuite,
-    tagline: "Field evaluation of surgical lamps, patient monitors & clinical equipment infrastructure",
+    tagline:
+      "Field evaluation of surgical lamps, patient monitors & clinical equipment infrastructure",
   },
 
   // ── Research ──
@@ -156,7 +143,8 @@ const items: GalleryItem[] = [
     caption: "Clinical ML Pipeline Debugging Session",
     category: "Research",
     src: imgCodeDebuggingPerfect,
-    tagline: "Wilfred with friend Perfect Agbenorhevi during a machine learning debugging session in the lab",
+    tagline:
+      "Wilfred with friend Perfect Agbenorhevi during a machine learning debugging session in the lab",
   },
   {
     id: "fourier-arduino-setup",
@@ -170,7 +158,8 @@ const items: GalleryItem[] = [
     caption: "Fourier Ptychography Computational Microscopy Team",
     category: "Research",
     src: imgFourierTeam,
-    tagline: "Research team under the banner: 'Biomedical Engineers Are The Architects Of Modern Medicine'",
+    tagline:
+      "Research team under the banner: 'Biomedical Engineers Are The Architects Of Modern Medicine'",
   },
   {
     id: "wilfred-lab",
@@ -192,7 +181,8 @@ const items: GalleryItem[] = [
     caption: "With Prof. Hong Hua (University of Arizona)",
     category: "Amplify Optics (NY)",
     src: imgWilfredHongHua,
-    tagline: "3D Surgical Displays & Microscopy pioneer · Dialogue on computational imaging vs. physical optics",
+    tagline:
+      "3D Surgical Displays & Microscopy pioneer · Dialogue on computational imaging vs. physical optics",
     quote: {
       text: "Check whether the resolution you want is actually carried by your measurements. If the numerical aperture limits what you capture, no reconstruction can give you information the data never held.",
       author: "Prof. Hong Hua · University of Arizona",
@@ -218,7 +208,8 @@ const items: GalleryItem[] = [
     caption: "With Prof. Kimani Toussaint (Brown University)",
     category: "Amplify Optics (NY)",
     src: imgWilfredKimani,
-    tagline: "Optics fundamentals keynote & 1-on-1 dialogue on physical assumptions and device failure (Dr. Joshua Burrow in background)",
+    tagline:
+      "Optics fundamentals keynote & 1-on-1 dialogue on physical assumptions and device failure (Dr. Joshua Burrow in background)",
     quote: {
       text: "A model that corrects a measurement can hide a measurement that was wrong from the start. Return to the physical assumptions first.",
       author: "Prof. Kimani Toussaint · Brown University",
@@ -244,7 +235,8 @@ const items: GalleryItem[] = [
     caption: "Group 2 — 2026 Best Presentation Award Winners",
     category: "Amplify Optics (NY)",
     src: imgAmplifyGroup2,
-    tagline: "Wilfred with teammates Joseph, Abigail, Solomon, and Victoria receiving the top honors at Amplify Optics",
+    tagline:
+      "Wilfred with teammates Joseph, Abigail, Solomon, and Victoria receiving the top honors at Amplify Optics",
     quote: {
       text: "Awarded Best Presentation among 25 international scholars for computational optics translation in global healthcare.",
       author: "Amplify Optics Immersion 2026 · Optica",
@@ -279,7 +271,8 @@ const items: GalleryItem[] = [
     caption: "Optica Amplify Optics Immersion Desk & Credentials",
     category: "Amplify Optics (NY)",
     src: imgOpticaNametag,
-    tagline: "Official symposium name tag, Edmund Optics precision cleaning cloth & Optica proceedings",
+    tagline:
+      "Official symposium name tag, Edmund Optics precision cleaning cloth & Optica proceedings",
     details:
       "Official credentials at the Rochester Riverside Convention Center. Selected as one of 25 scholars worldwide for the September 2026 program, supported by Optica and the Medirevs Fourier Ptychography team.",
   },
@@ -288,7 +281,8 @@ const items: GalleryItem[] = [
     caption: "Wilfred in Rochester, NY — 'The World's Imaging Capital'",
     category: "Amplify Optics (NY)",
     src: imgWilfredRochester,
-    tagline: "Representing Ghanaian biomedical engineering in national colors on the streets of Rochester",
+    tagline:
+      "Representing Ghanaian biomedical engineering in national colors on the streets of Rochester",
     details:
       "Exploring Rochester, New York — historic birthplace of modern optics, home to the University of Rochester Institute of Optics, Eastman Kodak, and Bausch & Lomb. Representing the University of Ghana and Pan-African biomedical innovation on the global stage.",
   },
@@ -297,7 +291,8 @@ const items: GalleryItem[] = [
     caption: "3D Depth Gate & Livestock Computer Vision Field Test",
     category: "Research",
     src: imgFieldTestCletus,
-    tagline: "Real-time edge livestock gate counter & depth-plane filter with Dr. Cletus Fiifi Adams",
+    tagline:
+      "Real-time edge livestock gate counter & depth-plane filter with Dr. Cletus Fiifi Adams",
     quote: {
       text: "The simulation and the lab are not the same — the bench and the field decide.",
       author: "Field Test · Dr. Cletus Fiifi Adams Research Group",
@@ -312,7 +307,8 @@ const items: GalleryItem[] = [
     caption: "PreWorks GSBE UG — Student Dashboard & Learning Portal",
     category: "Clinical AI & Web",
     src: imgPreworksDashboard,
-    tagline: "Full-stack academic platform built for biomedical engineering students (Award Winner)",
+    tagline:
+      "Full-stack academic platform built for biomedical engineering students (Award Winner)",
   },
   {
     id: "preworks-courses",
@@ -326,28 +322,32 @@ const items: GalleryItem[] = [
     caption: "DermaDetect Clinical Diagnostics — Web App Playground",
     category: "Clinical AI & Web",
     src: imgDermaUi,
-    tagline: "Interactive assessment interface showing primary medical findings, lesion frame & AI saliency heatmap",
+    tagline:
+      "Interactive assessment interface showing primary medical findings, lesion frame & AI saliency heatmap",
   },
   {
     id: "dermavision-report",
     caption: "DermaDetect Clinical Referral Note PDF Report",
     category: "Clinical AI & Web",
     src: imgDermaReport,
-    tagline: "Automated ReportLab-generated clinical referral note with urgent triage and recommended treatment protocol",
+    tagline:
+      "Automated ReportLab-generated clinical referral note with urgent triage and recommended treatment protocol",
   },
   {
     id: "deepmammo-ui",
     caption: "DeepMammo Breast Cancer Triage — Multi-Task Web App UI",
     category: "Clinical AI & Web",
     src: imgDeepMammoUi,
-    tagline: "4-panel specimen matrix displaying mammography scan, GradCAM saliency heatmap, segmentation mask & overlay",
+    tagline:
+      "4-panel specimen matrix displaying mammography scan, GradCAM saliency heatmap, segmentation mask & overlay",
   },
   {
     id: "deepmammo-report",
     caption: "DeepMammo Mammography Analysis Report PDF",
     category: "Clinical AI & Web",
     src: imgDeepMammoReport,
-    tagline: "Automated diagnostic PDF report with calcification coverage, malignancy classification & specialist referral",
+    tagline:
+      "Automated diagnostic PDF report with calcification coverage, malignancy classification & specialist referral",
   },
 
   // ── Leadership & Outreach ──
@@ -419,7 +419,8 @@ const items: GalleryItem[] = [
     caption: "International Biomedical Engineering Academic Exchange",
     category: "Leadership & Outreach",
     src: imgIntlSeminar,
-    tagline: "Departmental reception and academic discussion with international visiting professors",
+    tagline:
+      "Departmental reception and academic discussion with international visiting professors",
   },
   {
     id: "entrepreneurship-panel",
@@ -474,120 +475,26 @@ const items: GalleryItem[] = [
   },
 ];
 
-const categories: Category[] = [
-  "All",
-  "Amplify Optics (NY)",
-  "Hardware & Design",
-  "Research",
-  "Clinical AI & Web",
-  "Leadership & Outreach",
-  "Personal & Sports",
-];
-
 function Gallery() {
-  const [activeCat, setActiveCat] = useState<Category>("All");
-  const [selectedImg, setSelectedImg] = useState<GalleryItem | null>(null);
-
-  const filtered =
-    activeCat === "All" ? items : items.filter((item) => item.category === activeCat);
-
   return (
     <>
-      <LoadBar />
       <Nav />
-      <header className="page-header">
-        <div className="container-x">
-          <span className="tag" style={{ marginBottom: 12, display: "inline-block" }}>
-            Visual Archive
-          </span>
-          <h1>Gallery</h1>
-          <p className="sub">
-            Optica Amplify Immersion (Rochester, NY), research lab, hardware CAD defenses, NeoVita incubator design, AI panels, Operation Smile missions, sports, and music.
-          </p>
+      <main className="page">
+        <h1>Photos</h1>
+        <p className="lede">Research, coursework, travel and life outside the lab.</p>
+        <div className="photos">
+          {items.map((item) => (
+            <figure key={item.id}>
+              <img src={item.src} alt={item.caption} loading="lazy" />
+              <figcaption>
+                <strong>{item.caption}</strong>
+                <br />
+                {item.tagline}
+              </figcaption>
+            </figure>
+          ))}
         </div>
-      </header>
-
-      {/* Filter Tabs */}
-      <div className="filter-bar" role="group" aria-label="Filter gallery items">
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`filter-pill${activeCat === cat ? " active" : ""}`}
-            aria-pressed={activeCat === cat}
-            onClick={() => setActiveCat(cat)}
-          >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      <section className="section" style={{ paddingTop: 40 }}>
-        <div className="container-x">
-          <div className="gallery-grid" key={activeCat}>
-            {filtered.map((item, i) => (
-              <Reveal key={item.id} delay={i * 35}>
-                <figure
-                  className="gallery-card has-image"
-                  onClick={() => setSelectedImg(item)}
-                >
-                  <div className="gallery-media-wrapper">
-                    <img src={item.src} alt={item.caption} loading="lazy" />
-                    <span className="gallery-cat-tag">{item.category}</span>
-                  </div>
-                  <figcaption className="gallery-caption">
-                    <h3>{item.caption}</h3>
-                    <p>{item.tagline}</p>
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Lightbox Modal */}
-      {selectedImg && (
-        <div
-          className="lightbox-backdrop"
-          onClick={() => setSelectedImg(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Enlarged view"
-        >
-          <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              className="lightbox-close"
-              onClick={() => setSelectedImg(null)}
-              aria-label="Close modal"
-            >
-              ✕
-            </button>
-            <img src={selectedImg.src} alt={selectedImg.caption} />
-            <div className="lightbox-meta">
-              <span className="gallery-cat-tag">{selectedImg.category}</span>
-              <h3>{selectedImg.caption}</h3>
-              <p className="lightbox-tagline">{selectedImg.tagline}</p>
-              {selectedImg.quote && (
-                <div className="lightbox-quote-box">
-                  <blockquote className="lightbox-quote">
-                    &ldquo;{selectedImg.quote.text}&rdquo;
-                  </blockquote>
-                  <cite className="lightbox-cite">— {selectedImg.quote.author}</cite>
-                </div>
-              )}
-              {selectedImg.details && (
-                <div className="lightbox-details-box">
-                  <span className="lightbox-details-label">Field Notes &amp; Technical Insights</span>
-                  <p className="lightbox-details-text">{selectedImg.details}</p>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
-
+      </main>
       <Footer />
     </>
   );

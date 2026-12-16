@@ -49,12 +49,8 @@ export function useTiltMagnetic() {
     };
 
     // ── Bind ───────────────────────────────────────────────────────────
-    const tiltEls = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-tilt]")
-    );
-    const magnetEls = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-magnetic]")
-    );
+    const tiltEls = Array.from(document.querySelectorAll<HTMLElement>("[data-tilt]"));
+    const magnetEls = Array.from(document.querySelectorAll<HTMLElement>("[data-magnetic]"));
 
     type Handler = { el: HTMLElement; mm: (e: MouseEvent) => void; ml: () => void };
 

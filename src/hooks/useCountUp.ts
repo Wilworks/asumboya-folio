@@ -38,8 +38,7 @@ export function useCountUp(target: number, duration = 1600) {
             const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
             // easeOutExpo
-            const eased =
-              progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
             setCount(Math.round(eased * target));
             if (progress < 1) requestAnimationFrame(tick);
           };
@@ -47,7 +46,7 @@ export function useCountUp(target: number, duration = 1600) {
           requestAnimationFrame(tick);
         }
       },
-      { rootMargin: "-60px" }
+      { rootMargin: "-60px" },
     );
 
     observer.observe(el);
