@@ -35,6 +35,12 @@ export function PaperList() {
               </a>
             </>
           )}
+          {(p.abstract || p.summary) && (
+            <details className="abstract">
+              <summary>{p.abstract ? "Abstract (shortened)" : "Summary"}</summary>
+              <p>{p.abstract || p.summary}</p>
+            </details>
+          )}
         </li>
       ))}
     </ol>

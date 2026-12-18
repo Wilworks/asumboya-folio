@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import imgAward from "@/assets/amplify-group2-winners.jpg";
+import { JourneyMap } from "@/components/site/JourneyMap";
+import { Sidenote } from "@/components/site/Sidenote";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -69,6 +71,8 @@ function About() {
           system that a nurse in a regional hospital reaches for without thinking.
         </p>
 
+        <JourneyMap />
+
         <h2>Education</h2>
         <ul className="dated">
           <li>
@@ -89,6 +93,10 @@ function About() {
 
         <h2>Optica Amplify Optics Immersion, 2026</h2>
         <p>
+          <Sidenote>
+            The low-cost Fourier ptychography microscope I went there with is the one I am building with
+            the Medirevs team at the University of Ghana.
+          </Sidenote>
           Optica selected me as one of 25 students worldwide for the Amplify Optics Immersion in
           Rochester, New York, for work on a low-cost Fourier ptychography microscope. Our group
           received the Best Presentation Award. The most useful part was one-on-one time with

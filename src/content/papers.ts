@@ -5,6 +5,8 @@ export interface Paper {
   status: string;
   year: string;
   link?: { href: string; label: string };
+  abstract?: string;
+  summary?: string;
 }
 
 export const ME = ["Wilfred Ayine Asumboya", "Wilfred A. Asumboya"];
@@ -18,6 +20,7 @@ export const papers: Paper[] = [
     status: "bioRxiv preprint; manuscript under review",
     year: "2026",
     link: { href: "https://doi.org/10.64898/2026.06.18.733068", label: "doi:10.64898/2026.06.18.733068" },
+    abstract: `Clinical complications are often predicted with separate sigmoid outputs, even when the target labels arise from related pathophysiological processes. This paper asks whether output-layer choice should reflect both predictive convenience and the biological structure assumed among complications. Output-head assumptions were compared across two clinically distinct multi-label prediction tasks: Type 2 diabetes (nephropathy, neuropathy, retinopathy; six heads) and myocardial infarction (ventricular tachycardia, ventricular fibrillation, atrioventricular block; four heads), across five training data fractions and seven seeds. In T2D, the symmetric CRF gave the most consistent improvement pattern while adding only three interaction parameters; the residual MLP, despite 123 interaction parameters, stayed below the baseline. In MI, rankings changed across fractions and no head was a stable winner. Output-layer choice should be reported and defended as an assumption about disease structure instead of a routine hyperparameter decision.`,
   },
   {
     authors:
@@ -27,6 +30,8 @@ export const papers: Paper[] = [
     status: "Manuscript under review",
     year: "2026",
     link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "demo" },
+    summary:
+      "A unified multi-task framework that segments lesions and predicts abnormality type and pathology at once. A shared EfficientNet-B4 encoder and FPN feed an attention U-Net-style decoder and two classification heads, trained jointly on INbreast (segmentation) and CBIS-DDSM (classification). Dice 0.870, pathology AUC 0.983.",
   },
   {
     authors: "Cletus F. Adams, Patrick H. Geoghegan, Mark C. Jermy, Wilfred A. Asumboya",
@@ -34,6 +39,8 @@ export const papers: Paper[] = [
       "In-vitro Modelling of the Effect of Nasal High Flow Therapy on End-tidal Tracheal CO₂ Tension During Hypercarbia",
     status: "Manuscript in preparation",
     year: "2026",
+    summary:
+      "In-vitro study with a 3D-printed adult upper-airway model, piston-driven breathing and simulated apnea of 10 to 40 s, testing nasal high flow from 10 to 60 L/min. At 60 L/min, peak CO₂ after 40 s of apnea fell from 8.2% to 7.0% (v/v).",
   },
   {
     authors:
@@ -41,5 +48,7 @@ export const papers: Paper[] = [
     title: "17th-Century Broken Ceramics from Fort Amsterdam: A 3D Reconstruction",
     status: "Manuscript in preparation",
     year: "2026",
+    summary:
+      "Elemental analysis of 17th-century ceramic specimens from Fort Amsterdam by neutron activation analysis, with ImageJ and 3D Slicer used to examine shape. One sample stood out; the rest share a coastal clay signature.",
   },
 ];

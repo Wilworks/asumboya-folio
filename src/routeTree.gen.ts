@@ -16,6 +16,7 @@ import { Route as CourseworkRouteImport } from './routes/coursework'
 import { Route as CvRouteImport } from './routes/cv'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LeadershipRouteImport } from './routes/leadership'
+import { Route as NotesRouteImport } from './routes/notes'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -55,6 +56,11 @@ const LeadershipRoute = LeadershipRouteImport.update({
   path: '/leadership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotesRoute = NotesRouteImport.update({
+  id: '/notes',
+  path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/cv': typeof CvRoute
   '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
+  '/notes': typeof NotesRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/cv': typeof CvRoute
   '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
+  '/notes': typeof NotesRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/cv': typeof CvRoute
   '/gallery': typeof GalleryRoute
   '/leadership': typeof LeadershipRoute
+  '/notes': typeof NotesRoute
   '/projects': typeof ProjectsRoute
   '/research': typeof ResearchRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/gallery'
     | '/leadership'
+    | '/notes'
     | '/projects'
     | '/research'
     | '/sitemap.xml'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/gallery'
     | '/leadership'
+    | '/notes'
     | '/projects'
     | '/research'
     | '/sitemap.xml'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/cv'
     | '/gallery'
     | '/leadership'
+    | '/notes'
     | '/projects'
     | '/research'
     | '/sitemap.xml'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   CvRoute: typeof CvRoute
   GalleryRoute: typeof GalleryRoute
   LeadershipRoute: typeof LeadershipRoute
+  NotesRoute: typeof NotesRoute
   ProjectsRoute: typeof ProjectsRoute
   ResearchRoute: typeof ResearchRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LeadershipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notes': {
+      id: '/notes'
+      path: '/notes'
+      fullPath: '/notes'
+      preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects': {
       id: '/projects'
       path: '/projects'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   CvRoute: CvRoute,
   GalleryRoute: GalleryRoute,
   LeadershipRoute: LeadershipRoute,
+  NotesRoute: NotesRoute,
   ProjectsRoute: ProjectsRoute,
   ResearchRoute: ResearchRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

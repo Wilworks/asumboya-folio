@@ -3,6 +3,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
 import photo from "@/assets/wilfred-lab.jpg";
+import { FPMReveal } from "@/components/site/FPMReveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +39,7 @@ function Index() {
       <Nav />
       <main className="page">
         <section className="intro">
-          <img src={photo} alt="Wilfred Ayine Asumboya" />
+          <FPMReveal src={photo} alt="Wilfred Ayine Asumboya" />
           <div>
             <h1>Wilfred Ayine Asumboya</h1>
             <p className="role">Biomedical Engineering, University of Ghana</p>

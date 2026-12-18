@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
+import { SeedChart } from "@/components/site/SeedChart";
+import { Sidenote } from "@/components/site/Sidenote";
 import { research, type Status } from "@/content/research";
 
 export const Route = createFileRoute("/research")({
@@ -56,6 +58,18 @@ function Research() {
                   </div>
                   <p>{r.desc}</p>
                   <p className="result">{r.key}</p>
+                  {r.title.startsWith("Comorbidity-Aware") && (
+                    <>
+                      <Sidenote>
+                        The advantage in my preprint did not survive twenty seeds. I report it anyway: a
+                        result that disappears under a fair test is still a result.
+                      </Sidenote>
+                      <SeedChart />
+                    </>
+                  )}
+                  {r.title.startsWith("Edge Computer Vision") && (
+                    <Sidenote>This photo is the real field test, dust and all.</Sidenote>
+                  )}
                   {r.img && (
                     <figure className={r.status === "Under Review" ? undefined : "photo"}>
                       <img src={r.img} alt={r.caption || r.title} loading="lazy" />

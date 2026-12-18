@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { courseProjects } from "@/content/coursework";
+import { Sidenote } from "@/components/site/Sidenote";
 
 import imgDermaUi from "@/assets/project-dermadetect-ui.png";
 import imgDermaReport from "@/assets/project-dermadetect-report.png";
@@ -31,6 +32,7 @@ interface Software {
   link?: { href: string; label: string };
   shots?: { src: string; alt: string }[];
   photo?: { src: string; alt: string };
+  aside?: string;
 }
 
 const software: Software[] = [
@@ -49,6 +51,7 @@ const software: Software[] = [
     desc: "Full-stack clinical AI inference system wrapping the DeepMammo mammography model as a production REST API. Returns abnormality type, pathology prediction, segmentation mask, Grad-CAM saliency, structured clinical report, and automated PDF from a single POST request. ONNX export cut the Docker image size by about 800 MB.",
     tech: "PyTorch, ONNX, Django, DRF, Groq LLM, ReportLab, Docker",
     link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "Live demo on Hugging Face" },
+    aside: "Exporting to ONNX took PyTorch out of the runtime, so the API runs on a plain CPU.",
     shots: [
       { src: imgMammoUi, alt: "DeepMammo web interface" },
       { src: imgMammoReport, alt: "DeepMammo PDF report" },
@@ -64,6 +67,7 @@ const software: Software[] = [
     desc: "Field-tested real-time edge computer vision pipeline for agricultural throughput monitoring with Dr. Cletus Fiifi Adams. Frontal depth estimation, 3D gate boundary filtering (Z = 3.0 m cut-off), automated human suppression (0.88 threshold), and multi-target trajectory tracking at about 10 FPS under dust and variable lighting. Details on the research page.",
     tech: "OpenCV, PyTorch, depth estimation, Python",
     photo: { src: imgFieldTest, alt: "Live output of the gate counter during the field test" },
+    aside: "Real field conditions: dust, changing light and people walking through the frame.",
   },
 ];
 
@@ -78,6 +82,7 @@ function Projects() {
         <h2>Software</h2>
         {software.map((p) => (
           <article key={p.title} className="entry">
+            {p.aside && <Sidenote>{p.aside}</Sidenote>}
             <h3>{p.title}</h3>
             <p>{p.desc}</p>
             <div className="meta">{p.tech}</div>

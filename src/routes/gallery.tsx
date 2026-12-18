@@ -475,25 +475,50 @@ const items: GalleryItem[] = [
   },
 ];
 
+const rollOrder: { cat: Category; title: string }[] = [
+  { cat: "Research", title: "Research" },
+  { cat: "Hardware & Design", title: "Hardware and design" },
+  { cat: "Clinical AI & Web", title: "Clinical AI and software" },
+  { cat: "Amplify Optics (NY)", title: "Rochester, New York" },
+  { cat: "Leadership & Outreach", title: "Leadership and outreach" },
+  { cat: "Personal & Sports", title: "Outside work" },
+];
+
 function Gallery() {
   return (
     <>
       <Nav />
-      <main className="page">
+      <main className="page page-wide">
         <h1>Gallery</h1>
-        <p className="lede">Research, coursework, travel and life outside the lab.</p>
-        <div className="photos">
-          {items.map((item) => (
-            <figure key={item.id}>
-              <img src={item.src} alt={item.caption} loading="lazy" />
-              <figcaption>
-                <strong>{item.caption}</strong>
-                <br />
-                {item.tagline}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <p className="lede">Research, coursework, travel and life outside the lab, laid out like contact sheets.</p>
+        {rollOrder.map((roll, ri) => {
+          const shots = items.filter((it) => it.category === roll.cat);
+          if (!shots.length) return null;
+          return (
+            <section key={roll.cat} className="roll">
+              <h2>
+                <span className="roll-no">Roll {ri + 1}</span> {roll.title}
+              </h2>
+              <div className="sheet">
+                {shots.map((item, k) => (
+                  <figure key={item.id} className="frame-cell">
+                    <div className="film">
+                      <img src={item.src} alt={item.caption} loading="lazy" />
+                      <span className="frame-no">
+                        {String(k + 1).padStart(2, "0")}A
+                      </span>
+                    </div>
+                    <figcaption>
+                      <strong>{item.caption}</strong>
+                      <br />
+                      {item.tagline}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          );
+        })}
       </main>
       <Footer />
     </>
