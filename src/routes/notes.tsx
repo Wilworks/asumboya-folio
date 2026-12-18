@@ -17,6 +17,10 @@ export const Route = createFileRoute("/notes")({
 const notes: { when: string; text: string }[] = [
   {
     when: "Dec 2026",
+    text: "Told my story from a podium for the first time, at the University of Ghana's UGAANA event, with the Vice-Chancellor in the room.",
+  },
+  {
+    when: "Dec 2026",
     text: "Rebuilt this site. Took out the template look and the AI-made images.",
   },
   {

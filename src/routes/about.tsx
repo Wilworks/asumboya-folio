@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import imgAward from "@/assets/amplify-group2-winners.jpg";
+import imgTalk from "@/assets/ugaana-talk-speaking.jpg";
+import imgTalkGroup from "@/assets/ugaana-talk-group.jpg";
 import { JourneyMap } from "@/components/site/JourneyMap";
 import { Sidenote } from "@/components/site/Sidenote";
 
@@ -72,6 +74,49 @@ function About() {
         </p>
 
         <JourneyMap />
+
+        <h2 id="story">Sharing my story at the University of Ghana</h2>
+        <figure className="photo" style={{ margin: "0 0 1rem" }}>
+          <img src={imgTalk} alt="Wilfred speaking with a microphone at the UGAANA event" loading="lazy" />
+          <figcaption className="small muted">
+            Speaking at the UGAANA event, College of Humanities, University of Ghana, 16 December 2026.
+          </figcaption>
+        </figure>
+        <p>
+          In December 2026 I was invited to speak at the UGAANA donation, alumni engagement and
+          membership event, organised by the University of Ghana&apos;s Students Financial Aid Office
+          and attended by the Vice-Chancellor, Prof. Gordon Awandare. They asked me to tell my story.
+          It was the first time I had told it from a podium.
+        </p>
+        <p>
+          I told them I started learning to read and write in primary five. I entered Notre Dame
+          Seminary SHS at the bottom of my class and taught myself from my brother&apos;s old books. I
+          spent a year at home playing keyboard and teaching so I could pay my own first-year fees. My
+          father moved to Accra to weave baskets and support me. And this year I was one of 25
+          students in the world selected for the Optica Amplify Optics Immersion in New York, where I
+          represented the University of Ghana.
+        </p>
+        <p>
+          For me, the story is not only mine. Only three of the people I grew up with made it to
+          university, and I&apos;m the first in my family to get a formal education. I believe the
+          biggest gap between children up north and children down south is exposure to what&apos;s
+          possible. When opportunity is there, it changes everything. When it isn&apos;t, that
+          explains everything.
+        </p>
+        <p>
+          That&apos;s what I wanted the room to take away. Scholarships, mentors and one teacher who
+          takes time with a struggling child can change where a life goes. I&apos;m proof of what the
+          University of Ghana&apos;s support makes possible.
+        </p>
+        <p>
+          I&apos;m building medical AI so that care reaches people like the ones I grew up with. I want
+          a child from where I come from to walk into any room in the world and never question whether
+          they belong.
+        </p>
+        <figure className="photo" style={{ margin: "0 0 1rem" }}>
+          <img src={imgTalkGroup} alt="Wilfred with guests after the talk" loading="lazy" />
+          <figcaption className="small muted">With guests after the talk.</figcaption>
+        </figure>
 
         <h2>Education</h2>
         <ul className="dated">

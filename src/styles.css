@@ -699,49 +699,90 @@ figure.photo img {
 }
 
 .sheet {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1.5rem 1rem;
-  padding: 1rem;
-  background: #f1efe9;
-  border: 1px solid var(--rule);
+  columns: 3 15rem;
+  column-gap: 1.25rem;
 }
 
 .frame-cell {
-  margin: 0;
+  break-inside: avoid;
+  margin: 0 0 1.5rem;
 }
 
-.film {
-  position: relative;
-  background: #141414;
-  padding: 0.55rem 0.55rem 1.5rem;
-}
-
-.film img {
+.frame-cell img {
   width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  transition: filter 0.3s;
+  height: auto;
+  background: #fff;
+  padding: 0.3rem;
+  border: 1px solid var(--rule);
+  box-shadow: 0 4px 14px -10px rgba(35, 37, 89, 0.4);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.frame-cell:hover .film img {
-  filter: brightness(1.08);
+.frame-cell:hover img {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px -12px rgba(35, 37, 89, 0.5);
 }
 
 .frame-no {
-  position: absolute;
-  left: 0.6rem;
-  bottom: 0.3rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: #e8b04a;
-  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
 }
 
 .frame-cell figcaption {
   font-size: 0.82rem;
   color: var(--muted);
-  margin-top: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+/* every content photo can be opened full size */
+main img {
+  cursor: zoom-in;
+}
+
+main a img,
+.fpm img {
+  cursor: auto;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(17, 17, 30, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  cursor: zoom-out;
+  animation: settle 0.2s ease-out;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox p {
+  color: #e8e8ee;
+  font-size: 0.9rem;
+  margin: 0.8rem 0 0;
+  text-align: center;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 0.8rem;
+  right: 1.2rem;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
 }
 
 /* ---------- Notes ---------- */

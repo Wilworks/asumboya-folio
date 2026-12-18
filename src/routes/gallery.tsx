@@ -4,6 +4,8 @@ import { Footer } from "@/components/site/Footer";
 
 // Real Photo Imports
 import imgWilfredLab from "@/assets/wilfred-lab.jpg";
+import imgTalk from "@/assets/ugaana-talk-speaking.jpg";
+import imgTalkGroup from "@/assets/ugaana-talk-group.jpg";
 import imgElectrodeTitle from "@/assets/coursework-electrode-title.jpg";
 import imgElectrodeCad from "@/assets/coursework-electrode-cad.jpg";
 import imgElectrodeWorkshop from "@/assets/coursework-electrode-workshop.jpg";
@@ -352,6 +354,20 @@ const items: GalleryItem[] = [
 
   // ── Leadership & Outreach ──
   {
+    id: "ugaana-talk",
+    caption: "Sharing My Story at the University of Ghana",
+    category: "Leadership & Outreach",
+    src: imgTalk,
+    tagline: "Speaking at the UGAANA event, College of Humanities, 16 December 2026",
+  },
+  {
+    id: "ugaana-talk-group",
+    caption: "After the Talk",
+    category: "Leadership & Outreach",
+    src: imgTalkGroup,
+    tagline: "With guests at the UGAANA event, University of Ghana",
+  },
+  {
     id: "ug-award",
     caption: "UGAANA Scholar Award Presentation",
     category: "Leadership & Outreach",
@@ -490,7 +506,7 @@ function Gallery() {
       <Nav />
       <main className="page page-wide">
         <h1>Gallery</h1>
-        <p className="lede">Research, coursework, travel and life outside the lab, laid out like contact sheets.</p>
+        <p className="lede">Research, coursework, travel and life outside the lab, Click any photo to see it in full.</p>
         {rollOrder.map((roll, ri) => {
           const shots = items.filter((it) => it.category === roll.cat);
           if (!shots.length) return null;
@@ -502,13 +518,9 @@ function Gallery() {
               <div className="sheet">
                 {shots.map((item, k) => (
                   <figure key={item.id} className="frame-cell">
-                    <div className="film">
-                      <img src={item.src} alt={item.caption} loading="lazy" />
-                      <span className="frame-no">
-                        {String(k + 1).padStart(2, "0")}A
-                      </span>
-                    </div>
+                    <img src={item.src} alt={item.caption} decoding="async" />
                     <figcaption>
+                      <span className="frame-no">{String(k + 1).padStart(2, "0")}</span>{" "}
                       <strong>{item.caption}</strong>
                       <br />
                       {item.tagline}

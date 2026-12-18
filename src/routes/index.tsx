@@ -89,6 +89,13 @@ function Index() {
         <ul className="dated">
           <li>
             <span>
+              Invited by the University of Ghana to share my journey, from learning to read in
+              primary five to representing UG in New York. <Link to="/about" hash="story">Read it</Link>
+            </span>
+            <span className="when">Dec 2026</span>
+          </li>
+          <li>
+            <span>
               Best Presentation Award (Group 2) at the Optica Amplify Optics Immersion, Rochester
               NY.
             </span>

@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
+import { Lightbox } from "@/components/site/Lightbox";
 
 
 function NotFoundComponent() {
@@ -139,6 +140,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <Outlet />
+      <Lightbox />
     </QueryClientProvider>
   );
 }
