@@ -1,10 +1,10 @@
-import imgYolo from "@/assets/figures/yolo-detections.jpg";
+import imgYolo from "@/assets/figures/yolo-overview.jpg";
+import imgYoloFull from "@/assets/figures/yolo-full.jpg";
 import imgPrefuse from "@/assets/figures/prefuse-architecture.png";
 import imgMammo from "@/assets/figures/deepmammo-architecture.png";
 import imgFourier from "@/assets/figures/fpm-stem.jpg";
 import imgCurves from "@/assets/figures/comorbidity-curves.jpg";
-import imgTrends from "@/assets/figures/gdhs-trends.png";
-import imgAuc from "@/assets/figures/gdhs-auc.png";
+import imgTrends from "@/assets/figures/gdhs-cohort.png";
 import imgAirway from "@/assets/figures/airway-unet.png";
 import imgMultitask from "@/assets/figures/diabetes-multitask.png";
 import imgNhf from "@/assets/figures/nhf-airway-model.jpg";
@@ -35,7 +35,9 @@ export const research: {
     desc: "Ultrasound reading depends heavily on the person holding the probe. This study fine-tuned YOLOv9 to find lesions in breast ultrasound images and label them benign or malignant, using the public BUS-BRA dataset balanced by down-sampling.",
     key: "mAP@0.5 91.1% · Recall 91.9% for benign and 83.5% for malignant lesions",
     img: imgYolo,
-    caption: "A benign and a malignant lesion detected in breast ultrasound",
+    imgFull: imgYoloFull,
+    caption:
+      "YOLOv9 architecture with a benign and a malignant lesion detected in breast ultrasound",
   },
   {
     status: "Under Review",
@@ -88,7 +90,7 @@ export const research: {
     status: "Ongoing",
     title: "GDHS Maternal Health Risk — Epidemiological Analysis",
     img: imgTrends,
-    caption: "Change in maternal risk measures between the 2008 and 2022 surveys",
+    caption: "Flow of women from three Ghana DHS surveys into the pooled study cohort",
     supervisor: "Lab Lead & Second Author · INNOGEN AI Research",
     meta: "Ghana DHS 2008 · 2014 · 2022 · 29,326 women · Composite risk index · WHO-validated criteria · Manuscript in preparation",
     desc: "Led a student team analyzing three pooled Ghana Demographic and Health Survey waves (2008, 2014, 2022; 29,326 women) using a composite risk index built from eight WHO-validated clinical criteria. Composite maternal risk fell from 68.9% to 32.0%, while anaemia stalled near 20.7% after 2014 and recorded low birth weight rose from 3.63% to 5.43% — a ceiling that expanded facility access alone does not address. Multi-morbidity (three or more risk criteria) fell from 20.8% to 2.4%, while newly created regions in the ecological transition belt (Bono East, Savannah, and Oti) emerged as the highest-risk areas in 2022.",
@@ -97,8 +99,6 @@ export const research: {
   {
     status: "Ongoing",
     title: "GDHS Maternal Health Risk — Machine Learning Prediction",
-    img: imgAuc,
-    caption: "AUC-ROC of XGBoost and logistic regression",
     supervisor: "Lab Lead & Second Author · INNOGEN AI Research",
     meta: "83 non-invasive features · XGBoost · LightGBM · Logistic Regression · SHAP · 5-fold stratified CV · Manuscript in preparation",
     desc: "Led benchmarking of logistic regression against LightGBM and XGBoost for predicting maternal risk at first antenatal booking from 83 non-invasive features. The team's automated leakage scanner removed every variable derived from the outcome criteria, and SHAP analysis surfaced clinically interpretable drivers — including a sharp rise in risk below 45 kg maternal weight. Designed for rural clinics without laboratory equipment: 83 inputs come from a ~10-minute questionnaire and can run as offline inference on tablets already deployed in Ghana.",

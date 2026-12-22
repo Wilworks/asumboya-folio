@@ -5,7 +5,6 @@ import { courseProjects } from "@/content/coursework";
 import { Thumb } from "@/components/site/Thumb";
 import { Sidenote } from "@/components/site/Sidenote";
 
-import imgBems from "@/assets/figures/bems-architecture.png";
 import imgFieldTest from "@/assets/field-test-dr-cletus.jpg";
 
 export const Route = createFileRoute("/projects")({
@@ -61,9 +60,6 @@ const software: Software[] = [
     short: "Offline equipment records for hospital engineering units",
     desc: "Offline-first desktop application for hospital biomedical engineering departments. Full-lifecycle equipment management, PM scheduling, and fault ticketing with background Turso cloud sync. Includes role-based access, Chart.js management dashboards, and automated PDF/Excel reporting. Packaged as a standalone Windows executable.",
     tech: "Flask, SQLite, Turso libSQL, Chart.js",
-    shots: [
-      { src: imgBems, alt: "BEMS-Lite architecture: offline desktop app that syncs to the cloud" },
-    ],
   },
   {
     title: "Edge computer vision depth gate and livestock counter",

@@ -1,4 +1,12 @@
-import imgYolo from "@/assets/figures/yolo-detections.jpg";
+import imgGdhs from "@/assets/figures/gdhs-modelling-method.png";
+import imgCohort from "@/assets/figures/gdhs-cohort.png";
+import imgGeo from "@/assets/figures/ceramics-geochemistry-method.png";
+import imgYolo from "@/assets/figures/yolo-overview.jpg";
+import imgYoloFull from "@/assets/figures/yolo-full.jpg";
+import imgOcc from "@/assets/figures/occlusion-thumb.jpg";
+import imgOccFull from "@/assets/figures/occlusion-conditions.jpg";
+import imgShared from "@/assets/figures/shared-representations-thumb.png";
+import imgSharedFull from "@/assets/figures/shared-representations.png";
 import imgPrefuse from "@/assets/figures/prefuse-architecture.png";
 import imgBackbone from "@/assets/figures/comorbidity-backbone.jpg";
 import imgMammo from "@/assets/figures/deepmammo-architecture.png";
@@ -43,7 +51,9 @@ export const papers: Paper[] = [
     short:
       "Fine-tunes YOLOv9 to find breast lesions in ultrasound images and label them benign or malignant.",
     img: imgYolo,
-    imgAlt: "A benign and a malignant lesion detected in breast ultrasound",
+    imgAlt:
+      "YOLOv9 architecture with a benign and a malignant lesion detected in breast ultrasound",
+    imgFull: imgYoloFull,
     summary:
       "YOLOv9 was fine-tuned by transfer learning on the public BUS-BRA dataset, balanced by down-sampling. It reached a mAP@0.5 of 91.1%, with recall of 91.9% for benign and 83.5% for malignant lesions.",
   },
@@ -67,6 +77,10 @@ export const papers: Paper[] = [
   {
     theme: "Medical imaging",
     title: "Lesion occlusion in mammography",
+    img: imgOcc,
+    imgAlt:
+      "A mammogram with the lesion blacked out, filled, blurred and inpainted, beside control images",
+    imgFull: imgOccFull,
     venue: "Deep Learning Indaba 2027",
     note: "Submitted · under blind review",
     short:
@@ -75,6 +89,10 @@ export const papers: Paper[] = [
   {
     theme: "Medical imaging",
     title: "Shared representations in multi-task mammography",
+    img: imgShared,
+    imgAlt:
+      "Two datasets feed one shared encoder, with a segmentation decoder and a classification head",
+    imgFull: imgSharedFull,
     venue: "Deep Learning Indaba 2027",
     note: "Submitted · under blind review",
     short:
@@ -118,6 +136,8 @@ export const papers: Paper[] = [
     note: "Submitted · under blind review",
     short:
       "Studies how risk models hold up from one survey to the next. The full title, authors and results will be added after review.",
+    img: imgGdhs,
+    imgAlt: "Models trained on earlier surveys, tested on a held-out later survey, then evaluated",
   },
   {
     theme: "Clinical prediction",
@@ -129,6 +149,8 @@ export const papers: Paper[] = [
     note: "In preparation · co-author",
     short:
       "Follows how care in pregnancy, place of delivery and anaemia changed across three surveys.",
+    img: imgCohort,
+    imgAlt: "Flow of women from three Ghana DHS surveys into the pooled study cohort",
   },
   {
     theme: "Measurement and materials",
@@ -153,6 +175,8 @@ export const papers: Paper[] = [
     venue: "Manuscript, 2026",
     note: "In preparation · first author",
     short: "Companion paper on what the pottery is made of, from neutron activation analysis.",
+    img: imgGeo,
+    imgAlt: "Neutron activation of ceramic samples, gamma spectrum, element table and analysis",
   },
   {
     theme: "Measurement and materials",

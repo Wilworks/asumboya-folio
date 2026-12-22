@@ -618,19 +618,22 @@ figcaption {
 }
 
 .sheet {
-  columns: 3 240px;
-  column-gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px 20px;
   padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
 
 .frame-cell {
-  break-inside: avoid;
-  margin: 0 0 22px;
+  margin: 0;
 }
 
 .frame-cell img {
   width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 25%;
   background: var(--box);
   border: 1px solid #ececec;
 }
@@ -947,6 +950,10 @@ main a img,
   }
   .row > .thumb {
     order: 0;
+  }
+  .sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 10px;
   }
   .strip-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -51,7 +51,11 @@ function Research() {
               <h2>{g.heading}</h2>
               <div className="rows">
                 {items.map((r) => (
-                  <article key={r.title} id={r.id} className="row top">
+                  <article
+                    key={r.title}
+                    id={r.id}
+                    className={r.img ? "row top" : "row top no-figure"}
+                  >
                     <Thumb src={r.img} alt={r.caption || r.title} full={r.imgFull} />
                     <div className="row-copy">
                       <h3>{r.title}</h3>
