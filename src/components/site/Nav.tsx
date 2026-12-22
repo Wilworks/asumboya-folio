@@ -1,11 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 
 const links = [
-  { to: "/about", label: "About" },
   { to: "/research", label: "Research" },
-  { to: "/projects", label: "Projects" },
-  { to: "/gallery", label: "Gallery" },
+  { to: "/about", label: "About" },
   { to: "/notes", label: "Notes" },
+  { to: "/gallery", label: "Gallery" },
+  { to: "/projects", label: "Projects" },
   { to: "/cv", label: "CV" },
 ] as const;
 

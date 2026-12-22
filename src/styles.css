@@ -318,11 +318,6 @@ main.page > ul.plain {
   align-items: start;
 }
 
-.thumbs {
-  display: grid;
-  gap: 10px;
-}
-
 .thumb {
   height: 158px;
   padding: 6px;
@@ -404,6 +399,65 @@ main.page > ul.plain {
 .abstract ul {
   margin: 8px 0 0;
   color: var(--body);
+}
+
+/* ---------- Folded lists: software and coursework ---------- */
+
+.folds {
+  border-top: 1px solid var(--rule);
+}
+
+.fold {
+  border-bottom: 1px solid var(--rule);
+}
+
+.fold summary {
+  padding: 11px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::before {
+  content: "+";
+  display: inline-block;
+  width: 20px;
+  color: var(--accent);
+}
+
+.fold[open] summary::before {
+  content: "−";
+}
+
+.fold summary:hover strong {
+  color: var(--accent);
+}
+
+.fold summary .muted {
+  margin-left: 6px;
+}
+
+.fold-body {
+  max-width: 720px;
+  padding: 0 0 16px 20px;
+  font-size: 14px;
+}
+
+.fold-body p {
+  margin-bottom: 8px;
+}
+
+.fold-body .thumb {
+  max-width: 360px;
+  height: 210px;
+  margin-bottom: 10px;
+}
+
+.software-line {
+  margin-top: 14px;
 }
 
 /* ---------- Two columns and recognition line ---------- */

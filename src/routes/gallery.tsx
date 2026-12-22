@@ -50,10 +50,6 @@ import imgOpticaNametag from "@/assets/optica-nametag-wilfred.jpg";
 import imgWilfredRochester from "@/assets/wilfred-rochester-city.jpg";
 
 // Real Web App & Diagnostic Artifacts
-import imgDeepMammoUi from "@/assets/project-deepmammo-ui.png";
-import imgDeepMammoReport from "@/assets/project-deepmammo-report.png";
-import imgDermaUi from "@/assets/project-dermadetect-ui.png";
-import imgDermaReport from "@/assets/project-dermadetect-report.png";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -319,38 +315,6 @@ const items: GalleryItem[] = [
     src: imgPreworksCourses,
     tagline: "Centralized repository for Level 100–400 biomedical engineering study materials",
   },
-  {
-    id: "dermavision-ui",
-    caption: "DermaDetect Clinical Diagnostics — Web App Playground",
-    category: "Clinical AI & Web",
-    src: imgDermaUi,
-    tagline:
-      "Interactive assessment interface showing primary medical findings, lesion frame & AI saliency heatmap",
-  },
-  {
-    id: "dermavision-report",
-    caption: "DermaDetect Clinical Referral Note PDF Report",
-    category: "Clinical AI & Web",
-    src: imgDermaReport,
-    tagline:
-      "Automated ReportLab-generated clinical referral note with urgent triage and recommended treatment protocol",
-  },
-  {
-    id: "deepmammo-ui",
-    caption: "DeepMammo Breast Cancer Triage — Multi-Task Web App UI",
-    category: "Clinical AI & Web",
-    src: imgDeepMammoUi,
-    tagline:
-      "4-panel specimen matrix displaying mammography scan, GradCAM saliency heatmap, segmentation mask & overlay",
-  },
-  {
-    id: "deepmammo-report",
-    caption: "DeepMammo Mammography Analysis Report PDF",
-    category: "Clinical AI & Web",
-    src: imgDeepMammoReport,
-    tagline:
-      "Automated diagnostic PDF report with calcification coverage, malignancy classification & specialist referral",
-  },
 
   // ── Leadership & Outreach ──
   {
@@ -494,10 +458,10 @@ const items: GalleryItem[] = [
 const rollOrder: { cat: Category; title: string }[] = [
   { cat: "Research", title: "Research" },
   { cat: "Hardware & Design", title: "Hardware and design" },
-  { cat: "Clinical AI & Web", title: "Clinical AI and software" },
   { cat: "Amplify Optics (NY)", title: "Rochester, New York" },
   { cat: "Leadership & Outreach", title: "Leadership and outreach" },
   { cat: "Personal & Sports", title: "Outside work" },
+  { cat: "Clinical AI & Web", title: "Software" },
 ];
 
 function Gallery() {
@@ -506,7 +470,9 @@ function Gallery() {
       <Nav />
       <main className="page page-wide">
         <h1>Gallery</h1>
-        <p className="lede">Research, coursework, travel and life outside the lab. Click any photo to see it in full.</p>
+        <p className="lede">
+          Research, coursework, travel and life outside the lab. Click any photo to see it in full.
+        </p>
         {rollOrder.map((roll, ri) => {
           const shots = items.filter((it) => it.category === roll.cat);
           if (!shots.length) return null;

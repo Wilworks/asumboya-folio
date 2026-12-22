@@ -3,10 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
-import { Thumb } from "@/components/site/Thumb";
 import { roles } from "@/content/profile";
-import imgDerma from "@/assets/project-dermadetect-ui.png";
-import imgMammo from "@/assets/project-deepmammo-report.png";
 import photo from "@/assets/wilfred-lab.jpg";
 import { FPMReveal } from "@/components/site/FPMReveal";
 
@@ -58,25 +55,6 @@ const news: { when: string; text: ReactNode }[] = [
   },
 ];
 
-const selectedProjects = [
-  {
-    title: "DermaDetect",
-    href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect",
-    tech: "DINOv2, ONNX, Django",
-    summary: "Skin disease classifier covering 31 classes, served as an API with PDF referrals.",
-    img: imgDerma,
-    alt: "DermaDetect web interface",
-  },
-  {
-    title: "DeepMammo inference API",
-    href: "https://huggingface.co/spaces/WilfredAyine/deepmammo",
-    tech: "PyTorch, ONNX, Django",
-    summary: "Segmentation, classification and Grad-CAM from one request, with a PDF report.",
-    img: imgMammo,
-    alt: "DeepMammo PDF report",
-  },
-];
-
 function Index() {
   return (
     <>
@@ -125,32 +103,6 @@ function Index() {
         <PaperList />
 
         <div className="heading-row">
-          <h2>Selected projects</h2>
-          <Link to="/projects">All projects</Link>
-        </div>
-        <div className="rows">
-          {selectedProjects.map((p) => (
-            <article key={p.title} className="row">
-              <Thumb src={p.img} alt={p.alt} />
-              <div className="row-copy">
-                <h3>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer">
-                    {p.title}
-                  </a>
-                </h3>
-                <p className="venue">{p.tech}</p>
-                <p className="summary">{p.summary}</p>
-                <p className="row-links">
-                  <a href={p.href} target="_blank" rel="noopener noreferrer">
-                    Demo
-                  </a>
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="heading-row">
           <h2>Leadership and teaching</h2>
           <Link to="/about" hash="leadership">
             Full list
@@ -180,6 +132,12 @@ function Index() {
           <span className="note">Best Presentation Award</span>, Optica Amplify 2026 (Group 2);
           Dean&apos;s Honour List, Levels 100 to 300; UGAANA Scholar, 2024; NSMQ Upper East Regional
           winner and national 1/8 finalist, 2022.
+        </p>
+        <p className="software-line">
+          <strong>Software:</strong>{" "}
+          <a href="https://huggingface.co/spaces/WilfredAyine/DermaDetect">DermaDetect</a>,{" "}
+          <a href="https://huggingface.co/spaces/WilfredAyine/deepmammo">DeepMammo API</a> and{" "}
+          <Link to="/projects">other projects</Link>.
         </p>
       </main>
       <Footer />

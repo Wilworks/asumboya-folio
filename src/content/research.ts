@@ -1,4 +1,4 @@
-import imgMammo from "@/assets/project-deepmammo-ui.png";
+import imgMammo from "@/assets/figures/deepmammo-architecture.png";
 import imgFourier from "@/assets/figures/fpm-allium.jpg";
 import imgCurves from "@/assets/figures/comorbidity-curves.jpg";
 import imgTrends from "@/assets/figures/gdhs-trends.png";
@@ -43,7 +43,7 @@ export const research: {
     desc: "Co-authored a unified multi-task learning framework that simultaneously segments lesions and predicts abnormality type and pathology. A shared EfficientNet-B4 encoder and FPN feed an attention U-Net-style decoder and two classification heads, trained jointly on two unpaired datasets. Built the Django/DRF inference service with ONNX Runtime and LLM-assisted PDF reports, reducing the Docker image by ~800 MB.",
     key: "Dice 0.870 · IoU 0.786 · Abnormality AUC 0.977 · Pathology AUC 0.983 · Sensitivity 93.5% · Specificity 93.1%",
     img: imgMammo,
-    caption: "DeepMammo web interface",
+    caption: "DeepMammo architecture",
   },
   {
     status: "Ongoing",
