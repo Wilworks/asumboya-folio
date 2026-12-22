@@ -28,6 +28,18 @@ const news: { when: string; text: ReactNode }[] = [
     when: "Dec 2026",
     text: (
       <>
+        Led the Medirevs team in a <strong>live demonstration</strong> of our low-cost Fourier
+        ptychographic microscope to Prof. Elsie Effah Kaufmann.{" "}
+        <Link to="/research" hash="microscope">
+          About the microscope
+        </Link>
+      </>
+    ),
+  },
+  {
+    when: "Dec 2026",
+    text: (
+      <>
         Invited by the University of Ghana to share my journey, from learning to read in primary
         five to representing UG in New York.{" "}
         <Link to="/about" hash="story">
@@ -91,8 +103,8 @@ function Index() {
 
         <h2>News</h2>
         <ul className="dated">
-          {news.map((n) => (
-            <li key={n.when}>
+          {news.map((n, i) => (
+            <li key={i}>
               <span>{n.text}</span>
               <span className="when">{n.when}</span>
             </li>
