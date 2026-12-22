@@ -35,10 +35,10 @@ const tiles = [
   },
 ];
 
-/** What I image. Each picture opens the matching entry on the research page. */
+/** Images I work with. Each picture opens the matching entry on the research page. */
 export function ScaleStrip() {
   return (
-    <section className="strip" aria-label="What I image">
+    <section className="strip" aria-label="Images I work with">
       <div className="strip-tiles">
         {tiles.map((t) => (
           <Link key={t.to} to="/research" hash={t.to} className="tile">
@@ -51,8 +51,8 @@ export function ScaleStrip() {
         ))}
       </div>
       <p className="strip-note">
-        What I image, from centimetres down to micrometres. Medical images: CBIS-DDSM and PI-CAI
-        public datasets.
+        Images I work with. Breast and prostate images are from the public CBIS-DDSM and PI-CAI
+        datasets.
       </p>
     </section>
   );
