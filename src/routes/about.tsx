@@ -61,8 +61,8 @@ function About() {
         <p>
           In December 2026 I was invited to speak at the UGAANA donation, alumni engagement and
           membership event, organised by the University of Ghana&apos;s Students Financial Aid
-          Office and attended by the Vice-Chancellor, Prof. Gordon Awandare. They asked me to tell
-          my story. It was the first time I had told it from a podium.
+          Office and attended by the Pro Vice-Chancellor, Prof. Gordon Awandare. They asked me to
+          tell my story. It was the first time I had told it from a podium.
         </p>
         <p>
           I told them I started learning to read and write in primary five. I entered Notre Dame
@@ -90,8 +90,15 @@ function About() {
           whether they belong.
         </p>
         <figure className="photo" style={{ margin: "0 0 1rem" }}>
-          <img src={imgTalkGroup} alt="Wilfred with guests after the talk" loading="lazy" />
-          <figcaption className="small muted">With guests after the talk.</figcaption>
+          <img
+            src={imgTalkGroup}
+            alt="Wilfred with Prof. Gordon Awandare and other dignitaries after the talk"
+            loading="lazy"
+          />
+          <figcaption className="small muted">
+            With Prof. Gordon Awandare, Pro Vice-Chancellor of the University of Ghana, and other
+            dignitaries after the talk.
+          </figcaption>
         </figure>
 
         <h2>Education</h2>

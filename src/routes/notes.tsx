@@ -25,7 +25,7 @@ const notes: { when: string; text: string }[] = [
   },
   {
     when: "Dec 2026",
-    text: "Told my story from a podium for the first time, at the University of Ghana's UGAANA event, with the Vice-Chancellor in the room.",
+    text: "Told my story from a podium for the first time, at the University of Ghana's UGAANA event, with the Pro Vice-Chancellor in the room.",
   },
   {
     when: "Dec 2026",
