@@ -3,6 +3,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
 import { SeedChart } from "@/components/site/SeedChart";
+import { Thumb } from "@/components/site/Thumb";
 import { Sidenote } from "@/components/site/Sidenote";
 import { research, type Status } from "@/content/research";
 
@@ -34,12 +35,11 @@ function Research() {
       <main className="page">
         <h1>Research</h1>
         <p className="lede">
-          Machine learning for medical imaging and clinical prediction, and some physical
-          sensing work. Most of it is supervised by Dr. Cletus Fiifi Adams at the University of
-          Ghana.
+          Machine learning for medical imaging and clinical prediction, and some physical sensing
+          work. Most of it is supervised by Dr. Cletus Fiifi Adams at the University of Ghana.
         </p>
 
-        <h2>Papers</h2>
+        <h2>Publications and manuscripts</h2>
         <PaperList />
 
         {groups.map((g) => {
@@ -48,36 +48,34 @@ function Research() {
           return (
             <section key={g.status}>
               <h2>{g.heading}</h2>
-              {items.map((r) => (
-                <article key={r.title} className="entry">
-                  <h3>{r.title}</h3>
-                  <div className="meta">
-                    {r.supervisor}
-                    <br />
-                    {r.meta}
-                  </div>
-                  <p>{r.desc}</p>
-                  <p className="result">{r.key}</p>
-                  {r.title.startsWith("Comorbidity-Aware") && (
-                    <>
-                      <Sidenote>
-                        The advantage in my preprint did not survive twenty seeds. I report it anyway: a
-                        result that disappears under a fair test is still a result.
-                      </Sidenote>
-                      <SeedChart />
-                    </>
-                  )}
-                  {r.title.startsWith("Edge Computer Vision") && (
-                    <Sidenote>This photo is the real field test, dust and all.</Sidenote>
-                  )}
-                  {r.img && (
-                    <figure className={r.status === "Under Review" ? undefined : "photo"}>
-                      <img src={r.img} alt={r.caption || r.title} loading="lazy" />
-                      {r.caption && <figcaption>{r.caption}</figcaption>}
-                    </figure>
-                  )}
-                </article>
-              ))}
+              <div className="rows">
+                {items.map((r) => (
+                  <article key={r.title} className="row top">
+                    <Thumb src={r.img} alt={r.caption || r.title} full={r.imgFull} />
+                    <div className="row-copy">
+                      <h3>{r.title}</h3>
+                      <p className="authors">{r.supervisor}</p>
+                      <p className="venue">{r.meta}</p>
+                      <p className="body">{r.desc}</p>
+                      <p className="body">
+                        <span className="note">Key point:</span> {r.key}
+                      </p>
+                      {r.title.startsWith("Comorbidity-Aware") && (
+                        <>
+                          <Sidenote>
+                            The advantage in my preprint did not survive twenty seeds. I report it
+                            anyway: a result that disappears under a fair test is still a result.
+                          </Sidenote>
+                          <SeedChart />
+                        </>
+                      )}
+                      {r.title.startsWith("Edge Computer Vision") && (
+                        <Sidenote>This photo is the real field test, dust and all.</Sidenote>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
             </section>
           );
         })}

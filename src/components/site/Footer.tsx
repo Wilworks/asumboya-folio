@@ -1,13 +1,11 @@
 export function Footer() {
   return (
-    <>
-    <p className="fin" aria-hidden="true">· · ·</p>
     <footer className="site-footer">
-      <div className="page">
-        © 2026 Wilfred Ayine Asumboya · Accra, Ghana ·{" "}
+      <p>
+        Wilfred Ayine Asumboya · University of Ghana ·{" "}
         <a href="mailto:wilfredasumboya@gmail.com">wilfredasumboya@gmail.com</a>
-      </div>
+      </p>
+      <p>Last updated December 2026</p>
     </footer>
-    </>
   );
 }

@@ -506,7 +506,7 @@ function Gallery() {
       <Nav />
       <main className="page page-wide">
         <h1>Gallery</h1>
-        <p className="lede">Research, coursework, travel and life outside the lab, Click any photo to see it in full.</p>
+        <p className="lede">Research, coursework, travel and life outside the lab. Click any photo to see it in full.</p>
         {rollOrder.map((roll, ri) => {
           const shots = items.filter((it) => it.category === roll.cat);
           if (!shots.length) return null;

@@ -29,15 +29,34 @@ export function JourneyMap() {
 
   return (
     <figure className="journey">
-      <svg ref={ref} viewBox="0 0 640 240" role="img" aria-label="Route from Bolgatanga to Accra to Rochester, New York">
-        <path className="route" pathLength={1} d="M70 60 C 60 110, 120 150, 170 170 C 280 215, 420 210, 560 70" />
+      <svg
+        ref={ref}
+        viewBox="0 0 640 240"
+        role="img"
+        aria-label="Route from Bolgatanga to Accra to Rochester, New York"
+      >
+        <path
+          className="route"
+          pathLength={1}
+          d="M70 60 C 60 110, 120 150, 170 170 C 280 215, 420 210, 560 70"
+        />
         {stops.map((s, i) => (
           <g key={s.name} className="stop" style={{ animationDelay: `${0.2 + i * 0.6}s` }}>
             <circle cx={s.x} cy={s.y} r={5} />
-            <text x={s.x + (i === 2 ? -12 : 12)} y={i === 1 ? s.y + 24 : s.y - 10} textAnchor={i === 2 ? "end" : "start"} className="place">
+            <text
+              x={s.x + [12, -8, -14][i]}
+              y={i === 1 ? s.y + 24 : s.y - 10}
+              textAnchor={i === 0 ? "start" : "end"}
+              className="place"
+            >
               {s.name}
             </text>
-            <text x={s.x + (i === 2 ? -12 : 12)} y={i === 1 ? s.y + 41 : s.y + 8} textAnchor={i === 2 ? "end" : "start"} className="what">
+            <text
+              x={s.x + [12, -8, -14][i]}
+              y={i === 1 ? s.y + 41 : s.y + 8}
+              textAnchor={i === 0 ? "start" : "end"}
+              className="what"
+            >
               {s.note} · {s.when}
             </text>
           </g>

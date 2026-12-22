@@ -1,6 +1,13 @@
-import imgMulti from "@/assets/code-debugging-perfect.jpg";
 import imgMammo from "@/assets/project-deepmammo-ui.png";
-import imgFourier from "@/assets/fourier-arduino-setup.jpg";
+import imgFourier from "@/assets/figures/fpm-allium.jpg";
+import imgCurves from "@/assets/figures/comorbidity-curves.jpg";
+import imgTrends from "@/assets/figures/gdhs-trends.png";
+import imgAuc from "@/assets/figures/gdhs-auc.png";
+import imgAirway from "@/assets/figures/airway-unet.png";
+import imgMultitask from "@/assets/figures/diabetes-multitask.png";
+import imgNhf from "@/assets/figures/nhf-airway-model.jpg";
+import imgScan from "@/assets/figures/ceramics-scan.jpg";
+import imgSherdFull from "@/assets/figures/ceramics-figure.jpg";
 import imgFieldTest from "@/assets/field-test-dr-cletus.jpg";
 
 export type Status = "Ongoing" | "Under Review" | "Completed";
@@ -13,6 +20,7 @@ export const research: {
   desc: string;
   key: string;
   img?: string;
+  imgFull?: string;
   caption?: string;
 }[] = [
   {
@@ -23,9 +31,8 @@ export const research: {
     meta: "Clinical Machine Learning · Output-Head Architecture · 20 Seeds · CRF Ablations · 2025 – Present",
     desc: "Studies whether modeling comorbidity structure in the output layer improves multi-label prediction of diabetes complications. The question began as how a model could handle interacting diseases such as malaria and typhoid without jointly labeled patient data, and was sharpened by guidance from Prof. Rama Ramakrishnan (MIT Sloan) on when an inductive bias helps. Compared six output-head designs (independent, additive, multiplicative, symmetric CRF, residual MLP, and combined) across five training-data fractions, with backbone initialization matched within conditions for paired comparison. Extended the study to 20 seeds and added three CRF ablations (frozen-random, fixed to empirical co-occurrence, and a deliberately incorrect asymmetric prior) following Prof. Ramakrishnan’s review. The CRF advantage seen at seven seeds did not survive 20, and the ablations showed no consistent ordering between the biologically motivated and incorrect priors.",
     key: "CRF advantage seen at 7 seeds did not survive 20, and ablations showed no consistent ordering between biologically motivated and incorrect priors — framing inductive bias as an empirical test.",
-    img: imgMulti,
-    caption:
-      "Wilfred with friend Perfect Agbenorhevi during a machine learning debugging session in the lab",
+    img: imgCurves,
+    caption: "Type 2 diabetes: mean AUROC of each output head by training fraction, seven seeds",
   },
   {
     status: "Under Review",
@@ -36,10 +43,13 @@ export const research: {
     desc: "Co-authored a unified multi-task learning framework that simultaneously segments lesions and predicts abnormality type and pathology. A shared EfficientNet-B4 encoder and FPN feed an attention U-Net-style decoder and two classification heads, trained jointly on two unpaired datasets. Built the Django/DRF inference service with ONNX Runtime and LLM-assisted PDF reports, reducing the Docker image by ~800 MB.",
     key: "Dice 0.870 · IoU 0.786 · Abnormality AUC 0.977 · Pathology AUC 0.983 · Sensitivity 93.5% · Specificity 93.1%",
     img: imgMammo,
+    caption: "DeepMammo web interface",
   },
   {
     status: "Ongoing",
     title: "GDHS Maternal Health Risk — Epidemiological Analysis",
+    img: imgTrends,
+    caption: "Change in maternal risk measures between the 2008 and 2022 surveys",
     supervisor: "Lab Lead & Second Author · INNOGEN AI Research",
     meta: "Ghana DHS 2008 · 2014 · 2022 · 29,326 women · Composite risk index · WHO-validated criteria · Manuscript in preparation",
     desc: "Led a student team analyzing three pooled Ghana Demographic and Health Survey waves (2008, 2014, 2022; 29,326 women) using a composite risk index built from eight WHO-validated clinical criteria. Composite maternal risk fell from 68.9% to 32.0%, while anaemia stalled near 20.7% after 2014 and recorded low birth weight rose from 3.63% to 5.43% — a ceiling that expanded facility access alone does not address. Multi-morbidity (three or more risk criteria) fell from 20.8% to 2.4%, while newly created regions in the ecological transition belt (Bono East, Savannah, and Oti) emerged as the highest-risk areas in 2022.",
@@ -48,6 +58,8 @@ export const research: {
   {
     status: "Ongoing",
     title: "GDHS Maternal Health Risk — Machine Learning Prediction",
+    img: imgAuc,
+    caption: "AUC-ROC of XGBoost and logistic regression",
     supervisor: "Lab Lead & Second Author · INNOGEN AI Research",
     meta: "83 non-invasive features · XGBoost · LightGBM · Logistic Regression · SHAP · 5-fold stratified CV · Manuscript in preparation",
     desc: "Led benchmarking of logistic regression against LightGBM and XGBoost for predicting maternal risk at first antenatal booking from 83 non-invasive features. The team's automated leakage scanner removed every variable derived from the outcome criteria, and SHAP analysis surfaced clinically interpretable drivers — including a sharp rise in risk below 45 kg maternal weight. Designed for rural clinics without laboratory equipment: 83 inputs come from a ~10-minute questionnaire and can run as offline inference on tablets already deployed in Ghana.",
@@ -61,10 +73,13 @@ export const research: {
     desc: "Developed and field-tested an edge computer vision pipeline for real-time 3D depth gating and livestock chute passage tracking with Dr. Cletus Fiifi Adams. Integrates frontal Z-plane thresholding (3.0 m gate cut-off), automated human suppression/filtering (0.88 confidence filtering), and continuous multi-target tracking under challenging agricultural conditions with dust and variable lighting.",
     key: "Real-time edge execution at 9.8 FPS with 3D depth gate filtering and multi-object trajectory tracking in the field.",
     img: imgFieldTest,
+    caption: "Live output of the gate counter during the field test",
   },
   {
     status: "Completed",
     title: "Airway Segmentation using Deep Learning",
+    img: imgAirway,
+    caption: "3D U-Net used for airway segmentation",
     supervisor: "Supervisor: Dr. Cletus Fiifi Adams",
     meta: "3D U-Net · CT volumes · 26 patients · 2025",
     desc: "Developed an automated deep learning pipeline for 3D nasal airway segmentation from CT volumes using a 3D U-Net. Incorporated comprehensive preprocessing, combined Dice + BCE loss, learning rate scheduling, early stopping, and mixed precision training across 26 patient volumes.",
@@ -73,6 +88,8 @@ export const research: {
   {
     status: "Ongoing",
     title: "Diabetes Complications — Explainable MTL + RAG",
+    img: imgMultitask,
+    caption: "One shared network with five complication heads, SHAP and guideline retrieval",
     supervisor: "Supervisors: Prof. Kwabena Kan-Dapaah & Dr. Cletus Fiifi Adams",
     meta: "5 vascular complications · SHAP · RAG over clinical guidelines",
     desc: "Developing a multi-task deep learning framework jointly predicting five Type 2 diabetes vascular complications within a unified architecture. Integrates SHAP-based feature attribution and a RAG module grounded in clinical guidelines for evidence-based management recommendations.",
@@ -81,6 +98,8 @@ export const research: {
   {
     status: "Completed",
     title: "Nasal High Flow Therapy & End-tidal CO₂ During Hypercarbia",
+    img: imgNhf,
+    caption: "3D-printed adult upper-airway model",
     supervisor:
       "Co-Author · Lead Author: Dr. Cletus Fiifi Adams · In-vitro study · Manuscript in preparation",
     meta: "3D-printed adult upper-airway model · Piston-driven breathing · Simulated apnea 10–40 s · NHF 10–60 L/min · Jan 2026",
@@ -90,6 +109,9 @@ export const research: {
   {
     status: "Completed",
     title: "Fort Amsterdam Ceramic Analysis (NAA)",
+    img: imgScan,
+    caption: "CT scan of Sample 3",
+    imgFull: imgSherdFull,
     supervisor: "Supervisor: Prof. Elvis Tiburu Kwason",
     meta: "Neutron Activation Analysis · Python · ImageJ · 3D Slicer · Jan 2026",
     desc: "Conducted elemental analysis of 17th-century colonial ceramic specimens from Fort Amsterdam using Neutron Activation Analysis. Processed NAA data in Python and used ImageJ and 3D Slicer to confirm artifact shapes.",
@@ -103,5 +125,6 @@ export const research: {
     desc: "Leading development of a low-cost computational microscopy system using Fourier Ptychographic imaging principles for the Medirevs team, supervised by Prof. Elsie Effah Kaufmann. Following technical dialogues at the Optica Amplify Immersion Program (Rochester, NY) with Prof. Hong Hua (Univ. of Arizona) and Prof. Kimani Toussaint (Brown Univ.), the design incorporates physical spatial-frequency verification (2NA cutoff), tolerance for LED matrix misalignment, and bounded latency budgets for downstream CNN classification.",
     key: "Sub-$500 reference build guided by Hong Hua's decision rule & Kimani Toussaint's physical-first framework.",
     img: imgFourier,
+    caption: "Allium epidermis: raw image, reconstructed amplitude and reconstructed phase",
   },
 ];

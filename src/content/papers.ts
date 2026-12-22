@@ -1,9 +1,19 @@
+import imgBackbone from "@/assets/figures/comorbidity-backbone.jpg";
+import imgMammo from "@/assets/figures/deepmammo-architecture.png";
+import imgSetup from "@/assets/figures/nhf-setup.png";
+import imgSherd from "@/assets/figures/ceramics-scan-to-vessel.jpg";
+import imgSherdFull from "@/assets/figures/ceramics-figure.jpg";
+
 // Preprints and manuscripts, as listed in the academic CV.
 export interface Paper {
   authors: string; // "Wilfred Ayine Asumboya" is shown in bold
   title: string;
-  status: string;
-  year: string;
+  venue: string;
+  note: string; // shown in bold after the venue
+  short: string; // one sentence for the list
+  img?: string;
+  imgAlt?: string;
+  imgFull?: string; // the complete figure, opened on click
   link?: { href: string; label: string };
   abstract?: string;
   summary?: string;
@@ -17,9 +27,13 @@ export const papers: Paper[] = [
       "Wilfred Ayine Asumboya, Perfect Kwasi Agbenorhevi, Cletus Fiifi Adams, Dennis Ayinsune Ayariga, Thaddeus Adjadeh, Shamsudini Adam Ziblim, Samuel Kojo Kwofie",
     title:
       "Comorbidity structure as an inductive bias: Comparing output-head designs for multi-label prediction of diabetes and myocardial infarction complications",
-    status: "bioRxiv preprint; manuscript under review",
-    year: "2026",
-    link: { href: "https://doi.org/10.64898/2026.06.18.733068", label: "doi:10.64898/2026.06.18.733068" },
+    venue: "bioRxiv, 2026",
+    note: "Preprint · under review · first author",
+    short:
+      "Compares output-head designs on two clinical multi-label tasks, and argues that the output layer should be defended as an assumption about disease structure.",
+    img: imgBackbone,
+    imgAlt: "Shared feed-forward backbone that feeds every output head",
+    link: { href: "https://doi.org/10.64898/2026.06.18.733068", label: "Paper" },
     abstract: `Clinical complications are often predicted with separate sigmoid outputs, even when the target labels arise from related pathophysiological processes. This paper asks whether output-layer choice should reflect both predictive convenience and the biological structure assumed among complications. Output-head assumptions were compared across two clinically distinct multi-label prediction tasks: Type 2 diabetes (nephropathy, neuropathy, retinopathy; six heads) and myocardial infarction (ventricular tachycardia, ventricular fibrillation, atrioventricular block; four heads), across five training data fractions and seven seeds. In T2D, the symmetric CRF gave the most consistent improvement pattern while adding only three interaction parameters; the residual MLP, despite 123 interaction parameters, stayed below the baseline. In MI, rankings changed across fractions and no head was a stable winner. Output-layer choice should be reported and defended as an assumption about disease structure instead of a routine hyperparameter decision.`,
   },
   {
@@ -27,9 +41,14 @@ export const papers: Paper[] = [
       "Safiu Sumani Benina, Chrysol Owusua Amoah-Bamfoa, Ethel Enam Nyamadora, Rhoda Yayra Kuwordea, Rowland Pittman Arthur, Cletus Fiifi Adams, Samuel Kojo Kwofie, Wilfred Ayine Asumboya",
     title:
       "DeepMammo: A Multi-Task Learning Framework for Joint Lesion Segmentation and Hierarchical Classification in Mammography",
-    status: "Manuscript under review",
-    year: "2026",
-    link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "demo" },
+    venue: "Manuscript, 2026",
+    note: "Under review · co-author",
+    short:
+      "One model that segments the lesion and predicts abnormality type and pathology together, trained on INbreast and CBIS-DDSM.",
+    img: imgMammo,
+    imgAlt:
+      "DeepMammo architecture: shared encoder, feature pyramid, segmentation decoder and classification head",
+    link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "Demo" },
     summary:
       "A unified multi-task framework that segments lesions and predicts abnormality type and pathology at once. A shared EfficientNet-B4 encoder and FPN feed an attention U-Net-style decoder and two classification heads, trained jointly on INbreast (segmentation) and CBIS-DDSM (classification). Dice 0.870, pathology AUC 0.983.",
   },
@@ -37,8 +56,13 @@ export const papers: Paper[] = [
     authors: "Cletus F. Adams, Patrick H. Geoghegan, Mark C. Jermy, Wilfred A. Asumboya",
     title:
       "In-vitro Modelling of the Effect of Nasal High Flow Therapy on End-tidal Tracheal CO₂ Tension During Hypercarbia",
-    status: "Manuscript in preparation",
-    year: "2026",
+    venue: "Manuscript, 2026",
+    note: "In preparation · co-author",
+    short:
+      "Bench study of how nasal high flow changes tracheal CO₂ during simulated apnea in a 3D-printed adult airway.",
+    img: imgSetup,
+    imgAlt:
+      "Bench setup: pulsatile pump, CO₂ supply, Airvo 2 and airway model, with sampling to the capnograph",
     summary:
       "In-vitro study with a 3D-printed adult upper-airway model, piston-driven breathing and simulated apnea of 10 to 40 s, testing nasal high flow from 10 to 60 L/min. At 60 L/min, peak CO₂ after 40 s of apnea fell from 8.2% to 7.0% (v/v).",
   },
@@ -46,8 +70,13 @@ export const papers: Paper[] = [
     authors:
       "Wilfred Ayine Asumboya, Abdul-Hafeez Maltiti Issah, Albert Juwon Kwabena, Perfect Kwasi Agbenorhevi, Derrick Kojo-Sono Asare, Edward Oppong, Cletus Fiifi Adams, Elvis Tiburu Kwason",
     title: "17th-Century Broken Ceramics from Fort Amsterdam: A 3D Reconstruction",
-    status: "Manuscript in preparation",
-    year: "2026",
+    venue: "Manuscript, 2026",
+    note: "In preparation · first author",
+    short:
+      "Neutron activation analysis and 3D shape work on 17th-century ceramic pieces from Fort Amsterdam.",
+    img: imgSherd,
+    imgAlt: "CT scan of Sample 3 and the sherd placed in its reconstructed vessel",
+    imgFull: imgSherdFull,
     summary:
       "Elemental analysis of 17th-century ceramic specimens from Fort Amsterdam by neutron activation analysis, with ImageJ and 3D Slicer used to examine shape. One sample stood out; the rest share a coastal clay signature.",
   },

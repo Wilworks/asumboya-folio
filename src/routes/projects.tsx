@@ -2,12 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { courseProjects } from "@/content/coursework";
+import { Thumb } from "@/components/site/Thumb";
 import { Sidenote } from "@/components/site/Sidenote";
 
 import imgDermaUi from "@/assets/project-dermadetect-ui.png";
 import imgDermaReport from "@/assets/project-dermadetect-report.png";
 import imgMammoUi from "@/assets/project-deepmammo-ui.png";
 import imgMammoReport from "@/assets/project-deepmammo-report.png";
+import imgBems from "@/assets/figures/bems-architecture.png";
 import imgFieldTest from "@/assets/field-test-dr-cletus.jpg";
 
 export const Route = createFileRoute("/projects")({
@@ -40,7 +42,10 @@ const software: Software[] = [
     title: "DermaDetect",
     desc: "Production Django + DRF inference API wrapping a DINOv2-Base vision model fine-tuned on 31 skin disease classes, exported to ONNX for lightweight CPU deployment. Integrates Groq Llama 3.3 70B for structured dermatology reports and ReportLab-generated PDF clinical referrals. Deployed on Hugging Face Spaces via Docker.",
     tech: "Django, DRF, DINOv2, ONNX Runtime, Grad-CAM, Groq LLM, Docker",
-    link: { href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect", label: "Live demo on Hugging Face" },
+    link: {
+      href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect",
+      label: "Live demo on Hugging Face",
+    },
     shots: [
       { src: imgDermaUi, alt: "DermaDetect web interface" },
       { src: imgDermaReport, alt: "DermaDetect PDF clinical referral" },
@@ -50,7 +55,10 @@ const software: Software[] = [
     title: "DeepMammo inference API and PDF reports",
     desc: "Full-stack clinical AI inference system wrapping the DeepMammo mammography model as a production REST API. Returns abnormality type, pathology prediction, segmentation mask, Grad-CAM saliency, structured clinical report, and automated PDF from a single POST request. ONNX export cut the Docker image size by about 800 MB.",
     tech: "PyTorch, ONNX, Django, DRF, Groq LLM, ReportLab, Docker",
-    link: { href: "https://huggingface.co/spaces/WilfredAyine/deepmammo", label: "Live demo on Hugging Face" },
+    link: {
+      href: "https://huggingface.co/spaces/WilfredAyine/deepmammo",
+      label: "Live demo on Hugging Face",
+    },
     aside: "Exporting to ONNX took PyTorch out of the runtime, so the API runs on a plain CPU.",
     shots: [
       { src: imgMammoUi, alt: "DeepMammo web interface" },
@@ -61,6 +69,9 @@ const software: Software[] = [
     title: "BEMS-Lite: biomedical equipment management system",
     desc: "Offline-first desktop application for hospital biomedical engineering departments. Full-lifecycle equipment management, PM scheduling, and fault ticketing with background Turso cloud sync. Includes role-based access, Chart.js management dashboards, and automated PDF/Excel reporting. Packaged as a standalone Windows executable.",
     tech: "Flask, SQLite, Turso libSQL, Chart.js",
+    shots: [
+      { src: imgBems, alt: "BEMS-Lite architecture: offline desktop app that syncs to the cloud" },
+    ],
   },
   {
     title: "Edge computer vision depth gate and livestock counter",
@@ -80,68 +91,68 @@ function Projects() {
         <p className="lede">Software I have built, and engineering design work from my courses.</p>
 
         <h2>Software</h2>
-        {software.map((p) => (
-          <article key={p.title} className="entry">
-            {p.aside && <Sidenote>{p.aside}</Sidenote>}
-            <h3>{p.title}</h3>
-            <p>{p.desc}</p>
-            <div className="meta">{p.tech}</div>
-            {p.link && (
-              <p>
-                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
-                  {p.link.label}
-                </a>
-              </p>
-            )}
-            {p.photo && (
-              <figure>
-                <img src={p.photo.src} alt={p.photo.alt} loading="lazy" />
-                <figcaption>Live output from the field test: depth gate, tracking and counts.</figcaption>
-              </figure>
-            )}
-            {p.shots && (
-              <figure className="figure-pair">
-                {p.shots.map((s) => (
-                  <img key={s.alt} src={s.src} alt={s.alt} loading="lazy" />
+        <div className="rows">
+          {software.map((p) => (
+            <article key={p.title} className="row top">
+              <div className="thumbs">
+                {p.shots?.map((s) => (
+                  <Thumb key={s.alt} src={s.src} alt={s.alt} />
                 ))}
-              </figure>
-            )}
-          </article>
-        ))}
+                {p.photo && <Thumb src={p.photo.src} alt={p.photo.alt} />}
+              </div>
+              <div className="row-copy">
+                <h3>
+                  {p.link ? (
+                    <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                      {p.title}
+                    </a>
+                  ) : (
+                    p.title
+                  )}
+                </h3>
+                <p className="venue">{p.tech}</p>
+                <p className="body">{p.desc}</p>
+                {p.aside && <Sidenote>{p.aside}</Sidenote>}
+                {p.link && (
+                  <p className="row-links">
+                    <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                      {p.link.label}
+                    </a>
+                  </p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
 
         <h2 id="design">Engineering design (coursework)</h2>
-        {courseProjects.map((c) => (
-          <article key={c.id} id={c.id} className="entry">
-            <h3>{c.title}</h3>
-            <div className="meta">
-              {c.course} · {c.team}
-            </div>
-            <p>
-              <strong>Problem.</strong> {c.problem}
-            </p>
-            <p>
-              <strong>Solution.</strong> {c.solution}
-            </p>
-            {c.img && (
-              <figure className="photo">
-                <img src={c.img} alt={c.imgAlt || c.title} loading="lazy" />
-              </figure>
-            )}
-            <details>
-              <summary>Specifications and design process</summary>
-              <ul>
-                {c.specs.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-              <ul>
-                {c.highlights.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </details>
-          </article>
-        ))}
+        <div className="rows">
+          {courseProjects.map((c) => (
+            <article key={c.id} id={c.id} className="row top">
+              <Thumb src={c.img} alt={c.imgAlt || c.title} photo={!c.figure} pos={c.imgPos} />
+              <div className="row-copy">
+                <h3>{c.title}</h3>
+                <p className="venue">
+                  {c.course} · {c.team}
+                </p>
+                <p className="body">
+                  <strong>Problem.</strong> {c.problem}
+                </p>
+                <p className="body">
+                  <strong>Solution.</strong> {c.solution}
+                </p>
+                <details className="abstract">
+                  <summary>Specifications and design process</summary>
+                  <ul>
+                    {[...c.specs, ...c.highlights].map((s) => (
+                      <li key={s}>{s}</li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </article>
+          ))}
+        </div>
       </main>
       <Footer />
     </>

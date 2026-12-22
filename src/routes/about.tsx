@@ -6,6 +6,7 @@ import imgTalk from "@/assets/ugaana-talk-speaking.jpg";
 import imgTalkGroup from "@/assets/ugaana-talk-group.jpg";
 import { JourneyMap } from "@/components/site/JourneyMap";
 import { Sidenote } from "@/components/site/Sidenote";
+import { awards, mentors, roles } from "@/content/profile";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -22,51 +23,21 @@ export const Route = createFileRoute("/about")({
   component: About,
 });
 
-const mentors: [string, string, string][] = [
-  ["Dr. Cletus Fiifi Adams", "University of Ghana", "Primary research supervisor: multi-label prediction, DeepMammo, airway segmentation."],
-  ["Prof. Rama Ramakrishnan", "MIT Sloan", "Correspondence and review on the comorbidity output-layer study."],
-  ["Prof. Elsie Effah Kaufmann", "University of Ghana", "Supervisor on the Fourier ptychography microscope."],
-  ["Prof. Elvis Tiburu Kwason", "University of Ghana", "Supervisor on the Fort Amsterdam neutron activation analysis."],
-  ["Prof. Kwabena Kan-Dapaah", "University of Ghana", "Co-supervisor on the diabetes complications framework."],
-  ["Prof. Samuel Kojo Kwofie", "University of Ghana", "Research assistant supervisor at IAST on medical imaging and digital mental health AI."],
-];
-
-const roles: [string, string][] = [
-  ["Co-Founder and Head, AI Department — INNOGEN", "2025 – present"],
-  ["Deputy Head, IT Committee — SRC, University of Ghana", "2025 – present"],
-  ["Campus-to-Country Lead — Innovate for Global Health, UG Chapter", "2026 – present"],
-  ["Vice President — GSBE-UG", "2025 – 2026"],
-  ["Head, Academic Committee — GSBE-UG", "2024 – 2025"],
-  ["Level 100 President — Bonaboto Union, UG", "2024 – 2025"],
-  ["Volunteer — Operation Smile Ghana, Cape Coast", "Jun – Jul 2025"],
-  ["Volunteer teacher, mathematics and integrated science — Bolgatanga Model JHS", "2019 – 2024"],
-];
-
-const awards: [string, string][] = [
-  ["Best Presentation Award (Group 2), Optica Amplify Optics Immersion, Rochester NY", "2026"],
-  ["Dean's Honour List, University of Ghana", "L100 – L300"],
-  ["UGAANA Scholarship, University of Ghana Alumni Association of North America", "2024"],
-  ["Participant, Harvard Health Systems Hackathon", "2025"],
-  ["NSMQ: Upper East Regional winner and National 1/8 finalist, Notre Dame Seminary SHS", "2022"],
-];
-
 function About() {
   return (
     <>
       <Nav />
       <main className="page">
         <h1>About</h1>
-
         <p>
-          I was born and raised in Bolgatanga, in northern Ghana, the first in my family to
-          receive formal education. Every project I take on is measured against the question of
-          whether it would have meant anything to the people I grew up with.
+          I was born and raised in Bolgatanga, in northern Ghana, the first in my family to receive
+          formal education. Every project I take on is measured against the question of whether it
+          would have meant anything to the people I grew up with.
         </p>
         <p>
-          Before university I took a gap year. I played the organ in church, taught at a local
-          JHS, and played football. I landed on biomedical engineering, and specifically
-          biomedical AI, because it sits where rigorous engineering and direct human consequence
-          meet.
+          Before university I took a gap year. I played the organ in church, taught at a local JHS,
+          and played football. I landed on biomedical engineering, and specifically biomedical AI,
+          because it sits where rigorous engineering and direct human consequence meet.
         </p>
         <p>
           The infrastructure I want to build won&apos;t be flashy. It will be the kind of quiet
@@ -77,24 +48,29 @@ function About() {
 
         <h2 id="story">Sharing my story at the University of Ghana</h2>
         <figure className="photo" style={{ margin: "0 0 1rem" }}>
-          <img src={imgTalk} alt="Wilfred speaking with a microphone at the UGAANA event" loading="lazy" />
+          <img
+            src={imgTalk}
+            alt="Wilfred speaking with a microphone at the UGAANA event"
+            loading="lazy"
+          />
           <figcaption className="small muted">
-            Speaking at the UGAANA event, College of Humanities, University of Ghana, 16 December 2026.
+            Speaking at the UGAANA event, College of Humanities, University of Ghana, 16 December
+            2026.
           </figcaption>
         </figure>
         <p>
           In December 2026 I was invited to speak at the UGAANA donation, alumni engagement and
-          membership event, organised by the University of Ghana&apos;s Students Financial Aid Office
-          and attended by the Vice-Chancellor, Prof. Gordon Awandare. They asked me to tell my story.
-          It was the first time I had told it from a podium.
+          membership event, organised by the University of Ghana&apos;s Students Financial Aid
+          Office and attended by the Vice-Chancellor, Prof. Gordon Awandare. They asked me to tell
+          my story. It was the first time I had told it from a podium.
         </p>
         <p>
           I told them I started learning to read and write in primary five. I entered Notre Dame
-          Seminary SHS at the bottom of my class and taught myself from my brother&apos;s old books. I
-          spent a year at home playing keyboard and teaching so I could pay my own first-year fees. My
-          father moved to Accra to weave baskets and support me. And this year I was one of 25
-          students in the world selected for the Optica Amplify Optics Immersion in New York, where I
-          represented the University of Ghana.
+          Seminary SHS at the bottom of my class and taught myself from my brother&apos;s old books.
+          I spent a year at home playing keyboard and teaching so I could pay my own first-year
+          fees. My father moved to Accra to weave baskets and support me. And this year I was one of
+          25 students in the world selected for the Optica Amplify Optics Immersion in New York,
+          where I represented the University of Ghana.
         </p>
         <p>
           For me, the story is not only mine. Only three of the people I grew up with made it to
@@ -105,13 +81,13 @@ function About() {
         </p>
         <p>
           That&apos;s what I wanted the room to take away. Scholarships, mentors and one teacher who
-          takes time with a struggling child can change where a life goes. I&apos;m proof of what the
-          University of Ghana&apos;s support makes possible.
+          takes time with a struggling child can change where a life goes. I&apos;m proof of what
+          the University of Ghana&apos;s support makes possible.
         </p>
         <p>
-          I&apos;m building medical AI so that care reaches people like the ones I grew up with. I want
-          a child from where I come from to walk into any room in the world and never question whether
-          they belong.
+          I&apos;m building medical AI so that care reaches people like the ones I grew up with. I
+          want a child from where I come from to walk into any room in the world and never question
+          whether they belong.
         </p>
         <figure className="photo" style={{ margin: "0 0 1rem" }}>
           <img src={imgTalkGroup} alt="Wilfred with guests after the talk" loading="lazy" />
@@ -129,8 +105,8 @@ function About() {
           </li>
           <li>
             <span>
-              <strong>Notre Dame Seminary SHS</strong>, Navrongo. General Science, WASSCE
-              aggregate 7.
+              <strong>Notre Dame Seminary SHS</strong>, Navrongo. General Science, WASSCE aggregate
+              7.
             </span>
             <span className="when">2023</span>
           </li>
@@ -138,25 +114,31 @@ function About() {
 
         <h2>Optica Amplify Optics Immersion, 2026</h2>
         <p>
-          <Sidenote>
-            The low-cost Fourier ptychography microscope I went there with is the one I am building with
-            the Medirevs team at the University of Ghana.
-          </Sidenote>
           Optica selected me as one of 25 students worldwide for the Amplify Optics Immersion in
           Rochester, New York, for work on a low-cost Fourier ptychography microscope. Our group
-          received the Best Presentation Award. The most useful part was one-on-one time with
-          Prof. Kimani Toussaint (Brown), Prof. Hong Hua (Arizona), Prof. Gilberto Brambilla
-          (Southampton) and Dr. Joshua Burrow. Two things I took home: check the physical
-          assumptions before building a model to correct a measurement, and computation can only
-          recover what the optics actually captured.
+          received the Best Presentation Award. The most useful part was one-on-one time with Prof.
+          Kimani Toussaint (Brown), Prof. Hong Hua (Arizona), Prof. Gilberto Brambilla (Southampton)
+          and Dr. Joshua Burrow. Two things I took home: check the physical assumptions before
+          building a model to correct a measurement, and computation can only recover what the
+          optics actually captured.
         </p>
+        <Sidenote>
+          The low-cost Fourier ptychography microscope I went there with is the one I am building
+          with the Medirevs team at the University of Ghana.
+        </Sidenote>
         <figure className="photo" style={{ margin: "0 0 1rem" }}>
-          <img src={imgAward} alt="Group 2 with the Best Presentation Award at Amplify Optics 2026" loading="lazy" />
-          <figcaption className="small muted">Group 2, Best Presentation Award, Amplify Optics 2026.</figcaption>
+          <img
+            src={imgAward}
+            alt="Group 2 with the Best Presentation Award at Amplify Optics 2026"
+            loading="lazy"
+          />
+          <figcaption className="small muted">
+            Group 2, Best Presentation Award, Amplify Optics 2026.
+          </figcaption>
         </figure>
 
         <h2>Mentors</h2>
-        <ul>
+        <ul className="plain">
           {mentors.map(([name, inst, desc]) => (
             <li key={name}>
               <strong>{name}</strong>, {inst}. {desc}

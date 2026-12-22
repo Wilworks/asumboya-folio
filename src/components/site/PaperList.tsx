@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { papers, ME } from "@/content/papers";
+import { Thumb } from "@/components/site/Thumb";
 
 function Authors({ text }: { text: string }) {
   const parts = text.split(", ");
@@ -17,32 +18,43 @@ function Authors({ text }: { text: string }) {
 
 export function PaperList() {
   return (
-    <ol className="papers">
+    <div className="rows">
       {papers.map((p) => (
-        <li key={p.title}>
-          <span className="paper-title">{p.title}</span>
-          <br />
-          <Authors text={p.authors} />
-          <br />
-          <span className="muted">
-            {p.status}, {p.year}.
-          </span>
-          {p.link && (
-            <>
-              {" "}
-              <a href={p.link.href} target="_blank" rel="noopener noreferrer">
-                {p.link.label}
-              </a>
-            </>
-          )}
-          {(p.abstract || p.summary) && (
-            <details className="abstract">
-              <summary>{p.abstract ? "Abstract (shortened)" : "Summary"}</summary>
-              <p>{p.abstract || p.summary}</p>
-            </details>
-          )}
-        </li>
+        <article key={p.title} className="row">
+          <Thumb src={p.img} alt={p.imgAlt} full={p.imgFull} />
+          <div className="row-copy">
+            <h3>
+              {p.link ? (
+                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.title}
+                </a>
+              ) : (
+                p.title
+              )}
+            </h3>
+            <p className="authors">
+              <Authors text={p.authors} />
+            </p>
+            <p className="venue">
+              {p.venue} <span className="note">{p.note}</span>
+            </p>
+            <p className="summary">{p.short}</p>
+            {p.link && (
+              <p className="row-links">
+                <a href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.link.label}
+                </a>
+              </p>
+            )}
+            {(p.abstract || p.summary) && (
+              <details className="abstract">
+                <summary>{p.abstract ? "Abstract (shortened)" : "More detail"}</summary>
+                <p>{p.abstract || p.summary}</p>
+              </details>
+            )}
+          </div>
+        </article>
       ))}
-    </ol>
+    </div>
   );
 }

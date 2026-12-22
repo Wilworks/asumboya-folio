@@ -1,4 +1,5 @@
 import imgElectrode from "@/assets/coursework-electrode-cad.jpg";
+import imgNeovita from "@/assets/figures/neovita-exploded.png";
 import imgDefending from "@/assets/wilfred-defending-mechanical.jpg";
 
 export interface CourseProject {
@@ -8,6 +9,8 @@ export interface CourseProject {
   title: string;
   subtitle: string;
   img?: string;
+  imgPos?: string;
+  figure?: boolean; // a drawing, shown whole instead of cropped
   imgAlt?: string;
   badge: string;
   problem: string;
@@ -26,6 +29,7 @@ export const courseProjects: CourseProject[] = [
     subtitle:
       "Advanced skin-conformal surface electrode maintaining low impedance under high heat and humidity",
     img: imgElectrode,
+    imgPos: "50% 72%",
     imgAlt: "Wilfred presenting the bioelectrode CAD models",
     badge: "Biomaterials & Sensors",
     problem:
@@ -59,6 +63,9 @@ export const courseProjects: CourseProject[] = [
     subtitle:
       "Modular, ruggedized enclosure for continuous neonatal vital signs monitoring in district hospitals",
     badge: "Medical Device Design",
+    img: imgNeovita,
+    imgAlt: "Exploded view: polycarbonate panel, silicone gasket and ABS housing",
+    figure: true,
     problem:
       "Neonatal monitoring equipment in low-resource district hospitals faces harsh operating conditions including dust accumulation, accidental fluid spills, frequent transport, and high ambient temperatures.",
     solution:

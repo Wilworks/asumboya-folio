@@ -17,6 +17,14 @@ export const Route = createFileRoute("/notes")({
 const notes: { when: string; text: string }[] = [
   {
     when: "Dec 2026",
+    text: "Submitted three papers to Deep Learning Indaba 2027: maternal health modelling on the Ghana DHS surveys, lesion occlusion in mammography, and shared representations in multi-task mammography. They are under blind review, so the details stay off this page until decisions are out.",
+  },
+  {
+    when: "Dec 2026",
+    text: "Reconstructed our microscope team's first three full datasets with Fourier ptychography: Allium epidermis, Zea mays seed and earthworm.",
+  },
+  {
+    when: "Dec 2026",
     text: "Told my story from a podium for the first time, at the University of Ghana's UGAANA event, with the Vice-Chancellor in the room.",
   },
   {

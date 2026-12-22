@@ -9,7 +9,7 @@ export function Lightbox() {
       const t = e.target as HTMLElement;
       if (t.tagName !== "IMG" || !t.closest("main") || t.closest("a") || t.closest(".fpm")) return;
       const el = t as HTMLImageElement;
-      setImg({ src: el.currentSrc || el.src, alt: el.alt });
+      setImg({ src: el.dataset.full || el.currentSrc || el.src, alt: el.alt });
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setImg(null);
