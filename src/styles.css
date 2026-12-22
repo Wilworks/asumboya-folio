@@ -288,35 +288,39 @@ main.page > ul.plain {
   white-space: nowrap;
 }
 
-/* ---------- What I image ---------- */
+/* ---------- What I image: small round samples ---------- */
 
 .strip {
-  margin-top: 40px;
+  margin-top: 32px;
 }
 
 .strip-tiles {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 16px;
 }
 
 .tile {
-  color: var(--body);
-  font-size: 13.5px;
-  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .tile img {
-  width: 100%;
-  aspect-ratio: 1;
+  flex: none;
+  width: 76px;
+  height: 76px;
   object-fit: cover;
   background: #fff;
   border: 1px solid var(--rule);
+  border-radius: 50%;
 }
 
 .tile strong {
   display: block;
-  margin-top: 8px;
   color: var(--ink);
 }
 
@@ -332,7 +336,7 @@ main.page > ul.plain {
 .strip-note {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 /* ---------- Papers by theme ---------- */
@@ -934,6 +938,13 @@ main a img,
 }
 
 @media (max-width: 500px) {
+  .tile {
+    gap: 9px;
+  }
+  .tile img {
+    width: 58px;
+    height: 58px;
+  }
   .page {
     padding-left: 16px;
     padding-right: 16px;
@@ -957,7 +968,7 @@ main a img,
   }
   .strip-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 8px;
+    gap: 14px 10px;
   }
   .thumb {
     width: 100%;
