@@ -36,16 +36,6 @@ interface Software {
 
 const software: Software[] = [
   {
-    title: "DermaDetect",
-    short: "Skin disease classifier covering 31 classes",
-    desc: "Production Django + DRF inference API wrapping a DINOv2-Base vision model fine-tuned on 31 skin disease classes, exported to ONNX for lightweight CPU deployment. Integrates Groq Llama 3.3 70B for structured dermatology reports and ReportLab-generated PDF clinical referrals. Deployed on Hugging Face Spaces via Docker.",
-    tech: "Django, DRF, DINOv2, ONNX Runtime, Grad-CAM, Groq LLM, Docker",
-    link: {
-      href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect",
-      label: "Live demo on Hugging Face",
-    },
-  },
-  {
     title: "DeepMammo inference API and PDF reports",
     short: "Serves the DeepMammo model from one request",
     desc: "Full-stack clinical AI inference system wrapping the DeepMammo mammography model as a production REST API. Returns abnormality type, pathology prediction, segmentation mask, Grad-CAM saliency, structured clinical report, and automated PDF from a single POST request. ONNX export cut the Docker image size by about 800 MB.",
@@ -55,6 +45,16 @@ const software: Software[] = [
       label: "Live demo on Hugging Face",
     },
     aside: "Exporting to ONNX took PyTorch out of the runtime, so the API runs on a plain CPU.",
+  },
+  {
+    title: "DermaDetect",
+    short: "Skin disease classifier covering 31 classes",
+    desc: "Production Django + DRF inference API wrapping a DINOv2-Base vision model fine-tuned on 31 skin disease classes, exported to ONNX for lightweight CPU deployment. Integrates Groq Llama 3.3 70B for structured dermatology reports and ReportLab-generated PDF clinical referrals. Deployed on Hugging Face Spaces via Docker.",
+    tech: "Django, DRF, DINOv2, ONNX Runtime, Grad-CAM, Groq LLM, Docker",
+    link: {
+      href: "https://huggingface.co/spaces/WilfredAyine/DermaDetect",
+      label: "Live demo on Hugging Face",
+    },
   },
   {
     title: "BEMS-Lite: biomedical equipment management system",

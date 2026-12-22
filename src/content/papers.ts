@@ -1,3 +1,4 @@
+import imgPrefuse from "@/assets/figures/prefuse-architecture.png";
 import imgBackbone from "@/assets/figures/comorbidity-backbone.jpg";
 import imgMammo from "@/assets/figures/deepmammo-architecture.png";
 import imgSetup from "@/assets/figures/nhf-setup.png";
@@ -5,7 +6,15 @@ import imgSherd from "@/assets/figures/ceramics-scan-to-vessel.jpg";
 import imgSherdFull from "@/assets/figures/ceramics-figure.jpg";
 
 // Preprints and manuscripts, as listed in the academic CV.
+export type Theme = "Medical imaging" | "Clinical prediction" | "Measurement and materials";
+export const themes: Theme[] = [
+  "Medical imaging",
+  "Clinical prediction",
+  "Measurement and materials",
+];
+
 export interface Paper {
+  theme: Theme;
   authors: string; // "Wilfred Ayine Asumboya" is shown in bold
   title: string;
   venue: string;
@@ -23,20 +32,7 @@ export const ME = ["Wilfred Ayine Asumboya", "Wilfred A. Asumboya"];
 
 export const papers: Paper[] = [
   {
-    authors:
-      "Wilfred Ayine Asumboya, Perfect Kwasi Agbenorhevi, Cletus Fiifi Adams, Dennis Ayinsune Ayariga, Thaddeus Adjadeh, Shamsudini Adam Ziblim, Samuel Kojo Kwofie",
-    title:
-      "Comorbidity structure as an inductive bias: Comparing output-head designs for multi-label prediction of diabetes and myocardial infarction complications",
-    venue: "bioRxiv, 2026",
-    note: "Preprint · under review · first author",
-    short:
-      "Compares output-head designs on two clinical multi-label tasks, and argues that the output layer should be defended as an assumption about disease structure.",
-    img: imgBackbone,
-    imgAlt: "Shared feed-forward backbone that feeds every output head",
-    link: { href: "https://doi.org/10.64898/2026.06.18.733068", label: "Paper" },
-    abstract: `Clinical complications are often predicted with separate sigmoid outputs, even when the target labels arise from related pathophysiological processes. This paper asks whether output-layer choice should reflect both predictive convenience and the biological structure assumed among complications. Output-head assumptions were compared across two clinically distinct multi-label prediction tasks: Type 2 diabetes (nephropathy, neuropathy, retinopathy; six heads) and myocardial infarction (ventricular tachycardia, ventricular fibrillation, atrioventricular block; four heads), across five training data fractions and seven seeds. In T2D, the symmetric CRF gave the most consistent improvement pattern while adding only three interaction parameters; the residual MLP, despite 123 interaction parameters, stayed below the baseline. In MI, rankings changed across fractions and no head was a stable winner. Output-layer choice should be reported and defended as an assumption about disease structure instead of a routine hyperparameter decision.`,
-  },
-  {
+    theme: "Medical imaging",
     authors:
       "Safiu Sumani Benina, Chrysol Owusua Amoah-Bamfoa, Ethel Enam Nyamadora, Rhoda Yayra Kuwordea, Rowland Pittman Arthur, Cletus Fiifi Adams, Samuel Kojo Kwofie, Wilfred Ayine Asumboya",
     title:
@@ -53,20 +49,37 @@ export const papers: Paper[] = [
       "A unified multi-task framework that segments lesions and predicts abnormality type and pathology at once. A shared EfficientNet-B4 encoder and FPN feed an attention U-Net-style decoder and two classification heads, trained jointly on INbreast (segmentation) and CBIS-DDSM (classification). Dice 0.870, pathology AUC 0.983.",
   },
   {
-    authors: "Cletus F. Adams, Patrick H. Geoghegan, Mark C. Jermy, Wilfred A. Asumboya",
+    theme: "Medical imaging",
+    authors: "Wilfred Ayine Asumboya",
     title:
-      "In-vitro Modelling of the Effect of Nasal High Flow Therapy on End-tidal Tracheal CO₂ Tension During Hypercarbia",
-    venue: "Manuscript, 2026",
-    note: "In preparation · co-author",
+      "PreFuse: Precedent Retrieval Before Fusion for Prostate Cancer Detection on Biparametric MRI",
+    venue: "Progress report, 2026",
+    note: "Ongoing · sole author",
     short:
-      "Bench study of how nasal high flow changes tracheal CO₂ during simulated apnea in a 3D-printed adult airway.",
-    img: imgSetup,
+      "Tests whether looking up similar labelled cases before fusing the MRI sequences helps detect prostate cancer. The first round showed no reliable gain, and the work continues.",
+    img: imgPrefuse,
     imgAlt:
-      "Bench setup: pulsatile pump, CO₂ supply, Airvo 2 and airway model, with sampling to the capnograph",
+      "PreFuse architecture: three MRI encoders, a memory bank for each sequence, then cross-modal fusion",
     summary:
-      "In-vitro study with a 3D-printed adult upper-airway model, piston-driven breathing and simulated apnea of 10 to 40 s, testing nasal high flow from 10 to 60 L/min. At 60 L/min, peak CO₂ after 40 s of apnea fell from 8.2% to 7.0% (v/v).",
+      "T2-weighted, ADC and diffusion-weighted volumes each pass through their own 3D encoder. Before fusion, every feature cell looks up similar lesion and benign cells in a memory bank built only from training exams. Compared with a capacity-matched baseline without retrieval on the 1,500 public PI-CAI exams, using the official patient-disjoint folds. In this first round the difference was smaller than the spread between folds, and retrieval made training slower.",
   },
   {
+    theme: "Clinical prediction",
+    authors:
+      "Wilfred Ayine Asumboya, Perfect Kwasi Agbenorhevi, Cletus Fiifi Adams, Dennis Ayinsune Ayariga, Thaddeus Adjadeh, Shamsudini Adam Ziblim, Samuel Kojo Kwofie",
+    title:
+      "Comorbidity structure as an inductive bias: Comparing output-head designs for multi-label prediction of diabetes and myocardial infarction complications",
+    venue: "bioRxiv, 2026",
+    note: "Preprint · under review · first author",
+    short:
+      "Compares output-head designs on two clinical multi-label tasks, and argues that the output layer should be defended as an assumption about disease structure.",
+    img: imgBackbone,
+    imgAlt: "Shared feed-forward backbone that feeds every output head",
+    link: { href: "https://doi.org/10.64898/2026.06.18.733068", label: "Paper" },
+    abstract: `Clinical complications are often predicted with separate sigmoid outputs, even when the target labels arise from related pathophysiological processes. This paper asks whether output-layer choice should reflect both predictive convenience and the biological structure assumed among complications. Output-head assumptions were compared across two clinically distinct multi-label prediction tasks: Type 2 diabetes (nephropathy, neuropathy, retinopathy; six heads) and myocardial infarction (ventricular tachycardia, ventricular fibrillation, atrioventricular block; four heads), across five training data fractions and seven seeds. In T2D, the symmetric CRF gave the most consistent improvement pattern while adding only three interaction parameters; the residual MLP, despite 123 interaction parameters, stayed below the baseline. In MI, rankings changed across fractions and no head was a stable winner. Output-layer choice should be reported and defended as an assumption about disease structure instead of a routine hyperparameter decision.`,
+  },
+  {
+    theme: "Measurement and materials",
     authors:
       "Wilfred Ayine Asumboya, Abdul-Hafeez Maltiti Issah, Albert Juwon Kwabena, Perfect Kwasi Agbenorhevi, Derrick Kojo-Sono Asare, Edward Oppong, Cletus Fiifi Adams, Elvis Tiburu Kwason",
     title: "17th-Century Broken Ceramics from Fort Amsterdam: A 3D Reconstruction",
@@ -79,5 +92,20 @@ export const papers: Paper[] = [
     imgFull: imgSherdFull,
     summary:
       "Elemental analysis of 17th-century ceramic specimens from Fort Amsterdam by neutron activation analysis, with ImageJ and 3D Slicer used to examine shape. One sample stood out; the rest share a coastal clay signature.",
+  },
+  {
+    theme: "Measurement and materials",
+    authors: "Cletus F. Adams, Patrick H. Geoghegan, Mark C. Jermy, Wilfred A. Asumboya",
+    title:
+      "In-vitro Modelling of the Effect of Nasal High Flow Therapy on End-tidal Tracheal CO₂ Tension During Hypercarbia",
+    venue: "Manuscript, 2026",
+    note: "In preparation · co-author",
+    short:
+      "Bench study of how nasal high flow changes tracheal CO₂ during simulated apnea in a 3D-printed adult airway.",
+    img: imgSetup,
+    imgAlt:
+      "Bench setup: pulsatile pump, CO₂ supply, Airvo 2 and airway model, with sampling to the capnograph",
+    summary:
+      "In-vitro study with a 3D-printed adult upper-airway model, piston-driven breathing and simulated apnea of 10 to 40 s, testing nasal high flow from 10 to 60 L/min. At 60 L/min, peak CO₂ after 40 s of apnea fell from 8.2% to 7.0% (v/v).",
   },
 ];

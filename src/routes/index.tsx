@@ -5,6 +5,7 @@ import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
 import { roles } from "@/content/profile";
 import photo from "@/assets/wilfred-lab.jpg";
+import { ScaleStrip } from "@/components/site/ScaleStrip";
 import { FPMReveal } from "@/components/site/FPMReveal";
 
 export const Route = createFileRoute("/")({
@@ -61,6 +62,7 @@ function Index() {
       <Nav />
       <main className="page">
         <section className="intro">
+          <FPMReveal src={photo} alt="Wilfred Ayine Asumboya" posY={0.2} />
           <div className="intro-copy">
             <h1>Wilfred Ayine Asumboya</h1>
             <p className="role">Biomedical Engineering, University of Ghana</p>
@@ -83,8 +85,9 @@ function Index() {
               <a href="https://orcid.org/0009-0004-8874-6209">ORCID</a>
             </div>
           </div>
-          <FPMReveal src={photo} alt="Wilfred Ayine Asumboya" posY={0.05} />
         </section>
+
+        <ScaleStrip />
 
         <h2>News</h2>
         <ul className="dated">
@@ -135,8 +138,8 @@ function Index() {
         </p>
         <p className="software-line">
           <strong>Software:</strong>{" "}
-          <a href="https://huggingface.co/spaces/WilfredAyine/DermaDetect">DermaDetect</a>,{" "}
-          <a href="https://huggingface.co/spaces/WilfredAyine/deepmammo">DeepMammo API</a> and{" "}
+          <a href="https://huggingface.co/spaces/WilfredAyine/deepmammo">DeepMammo API</a>,{" "}
+          <a href="https://huggingface.co/spaces/WilfredAyine/DermaDetect">DermaDetect</a> and{" "}
           <Link to="/projects">other projects</Link>.
         </p>
       </main>
