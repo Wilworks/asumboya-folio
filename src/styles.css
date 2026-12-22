@@ -382,6 +382,10 @@ main.page > ul.plain {
   border-bottom: 1px solid var(--rule);
 }
 
+.row.no-figure {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .row.top {
   align-items: start;
 }

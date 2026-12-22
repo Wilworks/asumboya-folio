@@ -18,7 +18,7 @@ function Authors({ text }: { text: string }) {
 
 function PaperRow({ p }: { p: Paper }) {
   return (
-    <article className="row">
+    <article className={p.img ? "row" : "row no-figure"}>
       <Thumb src={p.img} alt={p.imgAlt} full={p.imgFull} />
       <div className="row-copy">
         <h3>
@@ -30,9 +30,11 @@ function PaperRow({ p }: { p: Paper }) {
             p.title
           )}
         </h3>
-        <p className="authors">
-          <Authors text={p.authors} />
-        </p>
+        {p.authors && (
+          <p className="authors">
+            <Authors text={p.authors} />
+          </p>
+        )}
         <p className="venue">
           {p.venue} <span className="note">{p.note}</span>
         </p>

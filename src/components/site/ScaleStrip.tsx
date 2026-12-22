@@ -29,9 +29,9 @@ const tiles = [
   {
     to: "microscope",
     src: cells,
-    what: "Plant cells",
+    what: "Plant stem",
     how: "Fourier ptychography",
-    alt: "Reconstructed image of Allium epidermis cells",
+    alt: "Cross-section of a plant stem under the green LED",
   },
 ];
 

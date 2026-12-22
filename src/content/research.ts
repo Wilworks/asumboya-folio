@@ -1,6 +1,7 @@
+import imgYolo from "@/assets/figures/yolo-detections.jpg";
 import imgPrefuse from "@/assets/figures/prefuse-architecture.png";
 import imgMammo from "@/assets/figures/deepmammo-architecture.png";
-import imgFourier from "@/assets/figures/fpm-allium.jpg";
+import imgFourier from "@/assets/figures/fpm-stem.jpg";
 import imgCurves from "@/assets/figures/comorbidity-curves.jpg";
 import imgTrends from "@/assets/figures/gdhs-trends.png";
 import imgAuc from "@/assets/figures/gdhs-auc.png";
@@ -11,7 +12,7 @@ import imgScan from "@/assets/figures/ceramics-scan.jpg";
 import imgSherdFull from "@/assets/figures/ceramics-figure.jpg";
 import imgFieldTest from "@/assets/field-test-dr-cletus.jpg";
 
-export type Status = "Ongoing" | "Under Review" | "Completed";
+export type Status = "Accepted" | "Ongoing" | "Under Review" | "Completed";
 
 export const research: {
   status: Status;
@@ -25,6 +26,17 @@ export const research: {
   imgFull?: string;
   caption?: string;
 }[] = [
+  {
+    status: "Accepted",
+    title: "Breast Lesion Detection in Ultrasound with YOLOv9",
+    id: "ultrasound",
+    supervisor: "Co-Author · IEEE conference proceedings",
+    meta: "BUS-BRA ultrasound dataset · YOLOv9 · Transfer learning · 30 epochs",
+    desc: "Ultrasound reading depends heavily on the person holding the probe. This study fine-tuned YOLOv9 to find lesions in breast ultrasound images and label them benign or malignant, using the public BUS-BRA dataset balanced by down-sampling.",
+    key: "mAP@0.5 91.1% · Recall 91.9% for benign and 83.5% for malignant lesions",
+    img: imgYolo,
+    caption: "A benign and a malignant lesion detected in breast ultrasound",
+  },
   {
     status: "Under Review",
     title: "DeepMammo: Multi-Task Mammography Segmentation & Classification",
@@ -41,7 +53,8 @@ export const research: {
     status: "Ongoing",
     title: "PreFuse: Precedent Retrieval for Prostate Cancer on MRI",
     id: "prefuse",
-    supervisor: "Lead Researcher",
+    supervisor:
+      "Lead Researcher · With Prof. Samuel Kojo Kwofie and Claude Hayford (corresponding author)",
     meta: "PI-CAI · 1,500 biparametric MRI exams · 3D ResNet-18 · Memory bank retrieval · Patient-disjoint folds · 2026",
     desc: "Radiologists often compare a new scan with cases they have seen before. PreFuse gives a model the same chance: before the T2-weighted, ADC and diffusion-weighted sequences are fused, each feature cell looks up similar lesion and benign cells from training exams. Retrieval was compared with a capacity-matched baseline on the official PI-CAI folds, one seed per arm.",
     key: "In the first round, retrieval gave no reliable gain: the difference was smaller than the spread between folds. The work is ongoing.",
@@ -58,7 +71,7 @@ export const research: {
     desc: "Leading development of a low-cost computational microscopy system using Fourier Ptychographic imaging principles for the Medirevs team, supervised by Prof. Elsie Effah Kaufmann. Following technical dialogues at the Optica Amplify Immersion Program (Rochester, NY) with Prof. Hong Hua (Univ. of Arizona) and Prof. Kimani Toussaint (Brown Univ.), the design incorporates physical spatial-frequency verification (2NA cutoff), tolerance for LED matrix misalignment, and bounded latency budgets for downstream CNN classification.",
     key: "Sub-$500 reference build guided by Hong Hua's decision rule & Kimani Toussaint's physical-first framework.",
     img: imgFourier,
-    caption: "Allium epidermis: raw image, reconstructed amplitude and reconstructed phase",
+    caption: "Cross-section of a plant stem, captured by our microscope under the green LED",
   },
   {
     status: "Ongoing",

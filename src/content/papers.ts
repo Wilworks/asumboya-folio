@@ -1,3 +1,4 @@
+import imgYolo from "@/assets/figures/yolo-detections.jpg";
 import imgPrefuse from "@/assets/figures/prefuse-architecture.png";
 import imgBackbone from "@/assets/figures/comorbidity-backbone.jpg";
 import imgMammo from "@/assets/figures/deepmammo-architecture.png";
@@ -15,7 +16,7 @@ export const themes: Theme[] = [
 
 export interface Paper {
   theme: Theme;
-  authors: string; // "Wilfred Ayine Asumboya" is shown in bold
+  authors?: string; // "Wilfred Ayine Asumboya" is shown in bold
   title: string;
   venue: string;
   note: string; // shown in bold after the venue
@@ -31,6 +32,21 @@ export interface Paper {
 export const ME = ["Wilfred Ayine Asumboya", "Wilfred A. Asumboya"];
 
 export const papers: Paper[] = [
+  {
+    theme: "Medical imaging",
+    authors:
+      "Srinivasan Balapangu Shankar, Gloria Otemah, Clara Otipeseku Amakuor, Emmanuella Selassie Nartey, Vanessa Naa Atswei Adjei, Wilfred Ayine Asumboya, John Kutor, Richard Asiamah, John Jeff Abbu-Bonsra Kyei",
+    title:
+      "Enhancing Early Detection of Breast Cancer in Ultrasound Image Analysis: A YOLOv9-Based Approach",
+    venue: "IEEE conference proceedings",
+    note: "Accepted · co-author",
+    short:
+      "Fine-tunes YOLOv9 to find breast lesions in ultrasound images and label them benign or malignant.",
+    img: imgYolo,
+    imgAlt: "A benign and a malignant lesion detected in breast ultrasound",
+    summary:
+      "YOLOv9 was fine-tuned by transfer learning on the public BUS-BRA dataset, balanced by down-sampling. It reached a mAP@0.5 of 91.1%, with recall of 91.9% for benign and 83.5% for malignant lesions.",
+  },
   {
     theme: "Medical imaging",
     authors:
@@ -50,11 +66,28 @@ export const papers: Paper[] = [
   },
   {
     theme: "Medical imaging",
-    authors: "Wilfred Ayine Asumboya",
+    title: "Lesion occlusion in mammography",
+    venue: "Deep Learning Indaba 2027",
+    note: "Submitted · under blind review",
+    short:
+      "Tests what a mammography classifier relies on. The full title, authors and results will be added after review.",
+  },
+  {
+    theme: "Medical imaging",
+    title: "Shared representations in multi-task mammography",
+    venue: "Deep Learning Indaba 2027",
+    note: "Submitted · under blind review",
+    short:
+      "Studies joint training on separate mammography datasets. The full title, authors and results will be added after review.",
+  },
+  {
+    theme: "Medical imaging",
+    authors:
+      "Wilfred Ayine Asumboya, John Love Zedek, Emmanuel Mensah, Emmanuel Mckeown, Samuella Otuteyea, John Salifu, Samuel Kojo Kwofie, Claude Hayford",
     title:
       "PreFuse: Precedent Retrieval Before Fusion for Prostate Cancer Detection on Biparametric MRI",
-    venue: "Progress report, 2026",
-    note: "Ongoing · sole author",
+    venue: "Manuscript in preparation, 2026",
+    note: "Ongoing · first author",
     short:
       "Tests whether looking up similar labelled cases before fusing the MRI sequences helps detect prostate cancer. The first round showed no reliable gain, and the work continues.",
     img: imgPrefuse,
@@ -79,6 +112,25 @@ export const papers: Paper[] = [
     abstract: `Clinical complications are often predicted with separate sigmoid outputs, even when the target labels arise from related pathophysiological processes. This paper asks whether output-layer choice should reflect both predictive convenience and the biological structure assumed among complications. Output-head assumptions were compared across two clinically distinct multi-label prediction tasks: Type 2 diabetes (nephropathy, neuropathy, retinopathy; six heads) and myocardial infarction (ventricular tachycardia, ventricular fibrillation, atrioventricular block; four heads), across five training data fractions and seven seeds. In T2D, the symmetric CRF gave the most consistent improvement pattern while adding only three interaction parameters; the residual MLP, despite 123 interaction parameters, stayed below the baseline. In MI, rankings changed across fractions and no head was a stable winner. Output-layer choice should be reported and defended as an assumption about disease structure instead of a routine hyperparameter decision.`,
   },
   {
+    theme: "Clinical prediction",
+    title: "Antenatal care modelling on the Ghana DHS surveys",
+    venue: "Deep Learning Indaba 2027",
+    note: "Submitted · under blind review",
+    short:
+      "Studies how risk models hold up from one survey to the next. The full title, authors and results will be added after review.",
+  },
+  {
+    theme: "Clinical prediction",
+    authors:
+      "Elvis Nutifafa Komla Nudzor, Wilfred Ayine Asumboya, Edward Oppong, Dennis Ayinsune Ayariga, James Mbabila Naya",
+    title:
+      "Trends in Antenatal Care, Delivery Outcomes, and Maternal Anaemia in Ghana, 2008–2022: A Pooled Analysis of Three Demographic and Health Surveys",
+    venue: "Manuscript, 2026",
+    note: "In preparation · co-author",
+    short:
+      "Follows how care in pregnancy, place of delivery and anaemia changed across three surveys.",
+  },
+  {
     theme: "Measurement and materials",
     authors:
       "Wilfred Ayine Asumboya, Abdul-Hafeez Maltiti Issah, Albert Juwon Kwabena, Perfect Kwasi Agbenorhevi, Derrick Kojo-Sono Asare, Edward Oppong, Cletus Fiifi Adams, Elvis Tiburu Kwason",
@@ -92,6 +144,15 @@ export const papers: Paper[] = [
     imgFull: imgSherdFull,
     summary:
       "Elemental analysis of 17th-century ceramic specimens from Fort Amsterdam by neutron activation analysis, with ImageJ and 3D Slicer used to examine shape. One sample stood out; the rest share a coastal clay signature.",
+  },
+  {
+    theme: "Measurement and materials",
+    authors:
+      "Wilfred Ayine Asumboya, Abdul-Hafeez Maltiti Issah, Albert Juwon Kwabena, Perfect Kwasi Agbenorhevi, Derrick Kojo-Sono Asare, Edward Oppong, Cletus Fiifi Adams, Elvis Tiburu Kwason",
+    title: "17th-Century Broken Ceramics from Fort Amsterdam: A Geochemical Perspective",
+    venue: "Manuscript, 2026",
+    note: "In preparation · first author",
+    short: "Companion paper on what the pottery is made of, from neutron activation analysis.",
   },
   {
     theme: "Measurement and materials",

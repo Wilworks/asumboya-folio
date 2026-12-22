@@ -23,6 +23,7 @@ export const Route = createFileRoute("/research")({
 });
 
 const groups: { status: Status; heading: string }[] = [
+  { status: "Accepted", heading: "Accepted" },
   { status: "Under Review", heading: "Under review" },
   { status: "Ongoing", heading: "Ongoing" },
   { status: "Completed", heading: "Completed" },

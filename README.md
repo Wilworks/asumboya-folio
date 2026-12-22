@@ -5,7 +5,7 @@ This repository hosts the source code for the professional portfolio website of 
 The site is built with **TanStack Start**, a full-stack meta-framework powered by Vite, React, and TanStack Router, styled with custom CSS and Tailwind CSS v4 variables.
 
 ## 🚀 Live Demo
-The site is deployed and hosted on Vercel at: [asumboya-folio.vercel.app](https://asumboya-folio.vercel.app) (or your custom Vercel domain).
+The site is deployed and hosted on Vercel at: [asumboya-folio-s7po.vercel.app](https://asumboya-folio-s7po.vercel.app).
 
 ---
 
