@@ -56,6 +56,10 @@ const notes: { when: string; text: string }[] = [
     text: "PreFuse (prostate MRI, PI-CAI): the gain from the retrieval arms did not hold. Paused for exams.",
   },
   {
+    when: "20 Nov 2026",
+    text: "Presented our final-year group proposal: external validation and local adaptation of mammography AI models for breast cancer detection in Ghana. We scored 82%, second best among the groups.",
+  },
+  {
     when: "15 Oct 2026",
     text: "The 20-seed runs and three CRF controls were in: the CRF advantage did not hold, and a deliberately wrong prior did as well as the right one. Dr. Adams agreed the paper should be rewritten.",
   },

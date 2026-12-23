@@ -4,6 +4,8 @@ import { Footer } from "@/components/site/Footer";
 
 // Real Photo Imports
 import imgWilfredLab from "@/assets/wilfred-lab.jpg";
+import imgProposal from "@/assets/proposal-group15.jpg";
+import imgProposalTalk from "@/assets/proposal-presenting.jpg";
 import imgTalk from "@/assets/ugaana-talk-speaking.jpg";
 import imgTalkGroup from "@/assets/ugaana-talk-group.jpg";
 import imgElectrodeTitle from "@/assets/coursework-electrode-title.jpg";
@@ -136,6 +138,21 @@ const items: GalleryItem[] = [
   },
 
   // ── Research ──
+  {
+    id: "proposal-talk",
+    caption: "Final-Year Proposal Presentation",
+    category: "Research",
+    src: imgProposalTalk,
+    tagline:
+      "Presenting the background to our proposal on external validation and local adaptation of mammography AI models for breast cancer detection in Ghana, 20 November 2026",
+  },
+  {
+    id: "proposal-group15",
+    caption: "After the Proposal Presentation",
+    category: "Research",
+    src: imgProposal,
+    tagline: "With our supervisors Dr. Cletus Fiifi Adams and Prof. Samuel Kojo Kwofie, 20 November 2026",
+  },
   {
     id: "code-debugging-perfect",
     caption: "Clinical ML Pipeline Debugging Session",
