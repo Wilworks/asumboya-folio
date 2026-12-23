@@ -4,6 +4,7 @@ import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
 import { roles, awards } from "@/content/profile";
+import { featured } from "@/content/featured";
 import photo from "@/assets/wilfred-lab.jpg";
 import { ScaleStrip } from "@/components/site/ScaleStrip";
 import { FPMReveal } from "@/components/site/FPMReveal";
@@ -58,7 +59,7 @@ const news: { when: string; text: ReactNode }[] = [
     ),
   },
   {
-    when: "18 Jun 2026",
+    when: "23 Jun 2026",
     text: (
       <>
         First-author preprint on <strong>comorbidity structure as an inductive bias</strong> posted
@@ -113,6 +114,25 @@ function Index() {
         <p className="more-link">
           <Link to="/notes">All notes</Link>
         </p>
+
+        {featured.length > 0 && (
+          <>
+            <h2>Featured</h2>
+            <ul className="dated">
+              {featured.map((f) => (
+                <li key={f.href}>
+                  <span>
+                    <a href={f.href} target="_blank" rel="noopener noreferrer">
+                      {f.title}
+                    </a>{" "}
+                    <span className="muted">({f.source})</span>
+                  </span>
+                  <span className="when">{f.when}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="heading-row" id="publications">
           <h2>Selected publications and manuscripts</h2>
