@@ -57,14 +57,15 @@ function PaperRow({ p }: { p: Paper }) {
   );
 }
 
-export function PaperList() {
+export function PaperList({ selected = false }: { selected?: boolean }) {
+  const shown = papers.filter((p) => !selected || p.selected);
   return (
     <>
-      {themes.map((t) => (
+      {themes.filter((t) => shown.some((p) => p.theme === t)).map((t) => (
         <section key={t} className="theme">
           <h3 className="theme-name">{t}</h3>
           <div className="rows">
-            {papers
+            {shown
               .filter((p) => p.theme === t)
               .map((p) => (
                 <PaperRow key={p.title} p={p} />

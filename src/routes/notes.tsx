@@ -24,7 +24,7 @@ const notes: { when: string; text: string }[] = [
     text: "Reconstructed our microscope team's first three full datasets with Fourier ptychography: Allium epidermis, Zea mays seed and earthworm.",
   },
   {
-    when: "Dec 2026",
+    when: "16 Dec 2026",
     text: "Told my story from a podium for the first time, at the University of Ghana's UGAANA event, with the Pro Vice-Chancellor in the room.",
   },
   {
@@ -44,11 +44,11 @@ const notes: { when: string; text: string }[] = [
     text: "PreFuse (prostate MRI, PI-CAI): the gain from the retrieval arms did not hold. Paused for exams.",
   },
   {
-    when: "Sep 2026",
+    when: "28 Sep 2026",
     text: "Optica Amplify Optics Immersion in Rochester, New York. Our group won the Best Presentation Award.",
   },
   {
-    when: "Jun 2026",
+    when: "18 Jun 2026",
     text: "Posted my first preprint on bioRxiv, on comorbidity structure as an inductive bias.",
   },
   {

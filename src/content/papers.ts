@@ -35,6 +35,7 @@ export interface Paper {
   link?: { href: string; label: string };
   abstract?: string;
   summary?: string;
+  selected?: boolean; // shown on the home page
 }
 
 export const ME = ["Wilfred Ayine Asumboya", "Wilfred A. Asumboya"];
@@ -44,6 +45,7 @@ export const papers: Paper[] = [
     theme: "Medical imaging",
     authors:
       "Srinivasan Balapangu Shankar, Gloria Otemah, Clara Otipeseku Amakuor, Emmanuella Selassie Nartey, Vanessa Naa Atswei Adjei, Wilfred Ayine Asumboya, John Kutor, Richard Asiamah, John Jeff Abbu-Bonsra Kyei",
+    selected: true,
     title:
       "Enhancing Early Detection of Breast Cancer in Ultrasound Image Analysis: A YOLOv9-Based Approach",
     venue: "IEEE conference proceedings",
@@ -61,6 +63,7 @@ export const papers: Paper[] = [
     theme: "Medical imaging",
     authors:
       "Safiu Sumani Benina, Chrysol Owusua Amoah-Bamfoa, Ethel Enam Nyamadora, Rhoda Yayra Kuwordea, Rowland Pittman Arthur, Cletus Fiifi Adams, Samuel Kojo Kwofie, Wilfred Ayine Asumboya",
+    selected: true,
     title:
       "DeepMammo: A Multi-Task Learning Framework for Joint Lesion Segmentation and Hierarchical Classification in Mammography",
     venue: "Manuscript, 2026",
@@ -102,6 +105,7 @@ export const papers: Paper[] = [
     theme: "Medical imaging",
     authors:
       "Wilfred Ayine Asumboya, John Love Zedek, Emmanuel Mensah, Emmanuel Mckeown, Samuella Otuteyea, John Salifu, Samuel Kojo Kwofie, Claude Hayford",
+    selected: true,
     title:
       "PreFuse: Precedent Retrieval Before Fusion for Prostate Cancer Detection on Biparametric MRI",
     venue: "Manuscript in preparation, 2026",
@@ -118,6 +122,7 @@ export const papers: Paper[] = [
     theme: "Clinical prediction",
     authors:
       "Wilfred Ayine Asumboya, Perfect Kwasi Agbenorhevi, Cletus Fiifi Adams, Dennis Ayinsune Ayariga, Thaddeus Adjadeh, Shamsudini Adam Ziblim, Samuel Kojo Kwofie",
+    selected: true,
     title:
       "Comorbidity structure as an inductive bias: Comparing output-head designs for multi-label prediction of diabetes and myocardial infarction complications",
     venue: "bioRxiv, 2026",

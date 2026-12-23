@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { PaperList } from "@/components/site/PaperList";
-import { roles } from "@/content/profile";
+import { roles, awards } from "@/content/profile";
 import photo from "@/assets/wilfred-lab.jpg";
 import { ScaleStrip } from "@/components/site/ScaleStrip";
 import { FPMReveal } from "@/components/site/FPMReveal";
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
 
 const news: { when: string; text: ReactNode }[] = [
   {
-    when: "Dec 2026",
+    when: "17 Dec 2026",
     text: (
       <>
         Led the Medirevs team in a <strong>live demonstration</strong> of our low-cost Fourier
@@ -37,7 +37,7 @@ const news: { when: string; text: ReactNode }[] = [
     ),
   },
   {
-    when: "Dec 2026",
+    when: "16 Dec 2026",
     text: (
       <>
         Invited by the University of Ghana to share my journey, from learning to read in primary
@@ -49,7 +49,7 @@ const news: { when: string; text: ReactNode }[] = [
     ),
   },
   {
-    when: "Sep 2026",
+    when: "28 Sep 2026",
     text: (
       <>
         <strong>Best Presentation Award</strong> (Group 2) at the Optica Amplify Optics Immersion,
@@ -58,7 +58,7 @@ const news: { when: string; text: ReactNode }[] = [
     ),
   },
   {
-    when: "Jun 2026",
+    when: "18 Jun 2026",
     text: (
       <>
         First-author preprint on <strong>comorbidity structure as an inductive bias</strong> posted
@@ -110,12 +110,15 @@ function Index() {
             </li>
           ))}
         </ul>
+        <p className="more-link">
+          <Link to="/notes">All notes</Link>
+        </p>
 
         <div className="heading-row" id="publications">
-          <h2>Publications and manuscripts</h2>
-          <Link to="/research">More about my research</Link>
+          <h2>Selected publications and manuscripts</h2>
+          <Link to="/research">All papers and research</Link>
         </div>
-        <PaperList />
+        <PaperList selected />
 
         <div className="heading-row">
           <h2>Leadership and teaching</h2>
@@ -142,12 +145,15 @@ function Index() {
             </p>
           </div>
         </div>
-        <p className="recognition">
-          <strong>Selected recognition:</strong>{" "}
-          <span className="note">Best Presentation Award</span>, Optica Amplify 2026 (Group 2);
-          Dean&apos;s Honour List, Levels 100 to 300; UGAANA Scholar, 2024; NSMQ Upper East Regional
-          winner and national 1/8 finalist, 2022.
-        </p>
+        <h2>Recognition</h2>
+        <ul className="dated">
+          {awards.map(([what, when]) => (
+            <li key={what}>
+              <span>{what}</span>
+              <span className="when">{when}</span>
+            </li>
+          ))}
+        </ul>
         <p className="software-line">
           <strong>Software:</strong>{" "}
           <a href="https://huggingface.co/spaces/WilfredAyine/deepmammo">DeepMammo API</a>,{" "}

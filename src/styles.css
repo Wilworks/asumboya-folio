@@ -365,6 +365,11 @@ main.page > ul.plain {
   gap: 12px;
 }
 
+.more-link {
+  margin: -4px 0 0;
+  font-size: 13.5px;
+}
+
 .dated .when {
   order: -1;
   color: var(--muted);
