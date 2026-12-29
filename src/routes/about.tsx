@@ -4,6 +4,7 @@ import { Footer } from "@/components/site/Footer";
 import imgAward from "@/assets/amplify-group2-winners.jpg";
 import imgTalk from "@/assets/ugaana-talk-speaking.jpg";
 import imgTalkGroup from "@/assets/ugaana-talk-group.jpg";
+import imgJoyNews from "@/assets/joynews-school-prefect-2018.jpg";
 import { JourneyMap } from "@/components/site/JourneyMap";
 import { Sidenote } from "@/components/site/Sidenote";
 import { awards, mentors, roles } from "@/content/profile";
@@ -100,6 +101,46 @@ function About() {
             dignitaries after the talk.
           </figcaption>
         </figure>
+
+        <p className="small">
+          GhanaWeb&apos;s{" "}
+          <a
+            href="https://www.ghanaweb.com/GhanaHomePage/pressreleases/UG-alumni-support-scholarships-donate-Braille-laptops-to-students-2067047"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            report on the event
+          </a>
+          , 21 December 2026.
+        </p>
+
+        <h2 id="school">Speaking up for my school</h2>
+        <figure className="photo" style={{ margin: "0 0 1rem" }}>
+          <img
+            src={imgJoyNews}
+            alt="A young Wilfred in school uniform speaking to Joy News outside his school"
+            loading="lazy"
+          />
+          <figcaption className="small muted">
+            Speaking to Joy News as school prefect, September 2018. Still from the Joy News report.
+          </figcaption>
+        </figure>
+        <p>
+          I was school prefect at Bolgatanga Preparatory Model Junior High School when engineers
+          declared our building unsafe, in September 2018, and we were moved out. Joy News came to
+          report on it. I told them there were 50 to 60 of us in one half of a divided classroom,
+          that it was hard to learn there, and that it would affect our final exams.
+        </p>
+        <p>
+          <a
+            href="https://www.facebook.com/maestroSore/videos/watch-and-tag-an-old-student-of-bolga-preparatory-school-they-need-to-see-thisit/10212983889532859/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch the Joy News report
+          </a>{" "}
+          by Albert Sore, 19 September 2018. I start speaking at 3:14.
+        </p>
 
         <h2>Education</h2>
         <ul className="dated">
