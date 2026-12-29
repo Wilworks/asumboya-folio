@@ -15,6 +15,7 @@ import imgProfKaufmannSmock from "@/assets/prof-kaufmann-smock.jpg";
 import imgProfKaufmannGsbe from "@/assets/prof-kaufmann-gsbe.jpg";
 import imgAiPanel from "@/assets/ai-panel-discussion.jpg";
 import imgProfKwofieCert from "@/assets/prof-kwofie-certificate.jpg";
+import imgMentyreon from "@/assets/mentyreon-session-2026.jpg";
 import imgUgAward from "@/assets/award-handshake-ug.jpg";
 import imgSurgicalScrubs from "@/assets/surgical-scrubs-or.jpg";
 import imgOpSmileTeam from "@/assets/operation-smile-team.jpg";
@@ -151,7 +152,8 @@ const items: GalleryItem[] = [
     caption: "After the Proposal Presentation",
     category: "Research",
     src: imgProposal,
-    tagline: "With our supervisors Dr. Cletus Fiifi Adams and Prof. Samuel Kojo Kwofie, 20 November 2026",
+    tagline:
+      "With our supervisors Dr. Cletus Fiifi Adams and Prof. Samuel Kojo Kwofie, 20 November 2026",
   },
   {
     id: "code-debugging-perfect",
@@ -347,6 +349,13 @@ const items: GalleryItem[] = [
     category: "Leadership & Outreach",
     src: imgTalkGroup,
     tagline: "With guests at the UGAANA event, University of Ghana",
+  },
+  {
+    id: "mentyreon-session",
+    caption: "Mentyreon Cohort V Welcome Session",
+    category: "Leadership & Outreach",
+    src: imgMentyreon,
+    tagline: "Online session with the fifth Mentyreon cohort, 27 December 2026",
   },
   {
     id: "ug-award",

@@ -161,7 +161,7 @@ function Index() {
             <h3>Teaching</h3>
             <p>
               I volunteered as a teacher at Bolgatanga Model JHS from 2019 to 2024, and I support
-              about 15 students as a peer mentor at Mentereon.
+              about 15 students as a peer mentor at Mentyreon.
             </p>
           </div>
         </div>
